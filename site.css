@@ -7,6 +7,9 @@
 
 
 @property --sky-a { syntax: '<color>'; inherits: true; initial-value: #DDE4E1; }
+@property --cloud { syntax: '<color>'; inherits: true; initial-value: #FEFDFB; }
+@property --cloud-lo { syntax: '<color>'; inherits: true; initial-value: #E1E1E0; }
+@property --cloud-hi { syntax: '<color>'; inherits: true; initial-value: #FEFDFB; }
 @property --haze { syntax: '<color>'; inherits: true; initial-value: #F7F1E6cc; }
 @property --sky-b { syntax: '<color>'; inherits: true; initial-value: #F9F4EB; }
 
@@ -114,7 +117,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 560px) { .nav-end > .btn { display: none; } .brand img { height: 40px; } }
 
 /* ───── hero: مشهد يتغيّر مع وقت الزائر (فجر، صباح، ظهر، عصر، غروب، ليل). بلا JavaScript يبقى مشهد الصباح ───── */
-.hero { position: relative; z-index: 6; overflow: hidden; padding: 196px 0 0; color: var(--ink); background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); background: linear-gradient(180deg, var(--sky-a) 0%, color-mix(in srgb, var(--sky-a) 52%, var(--sky-b)) 48%, var(--sky-b) 100%); transition: --sky-a 1.2s, --sky-b 1.2s, --haze 1.2s;
+.hero { position: relative; z-index: 6; overflow: hidden; padding: 196px 0 0; color: var(--ink); background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); background: linear-gradient(180deg, var(--sky-a) 0%, color-mix(in srgb, var(--sky-a) 52%, var(--sky-b)) 48%, var(--sky-b) 100%); transition: --sky-a 1.2s, --sky-b 1.2s, --haze 1.2s, --cloud 1.2s, --cloud-lo 1.2s, --cloud-hi 1.2s;
   --sk-b: var(--clay); --sk-d: var(--clay-700); --sk-t: var(--cedar); --sk-k: var(--cedar-700); --sk-w: var(--cream); --sk-l: var(--sand-300); --sk-g: #D9B37A66;
   --sky-a: var(--cedar-100); --sky-b: var(--sand-100); --em: var(--clay-700); --eye: var(--cedar); --halo: var(--cream-50);
   --chip-bg: var(--sand-200); --chip-ink: var(--charcoal); --chip-bd: #3A353038;
@@ -157,11 +160,6 @@ html:not(.js) .orb { pointer-events: none; }
 :root[data-tod=night] .hero .orb .sun { opacity: 0; } :root[data-tod=night] .hero .orb .moon { opacity: 1; }
 .stars { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
 :root[data-tod=night] .hero .stars { opacity: 1; }
-.clouds { position: absolute; inset: 0; overflow: hidden; }
-.cloud { position: absolute; display: block; height: auto; overflow: visible; animation: hdrift 60s ease-in-out infinite alternate; will-change: transform; }
-.cloud .cb { fill: url(#cloudg); } .cloud .ch { fill: var(--cloud-hi); opacity: .55; }
-.cg0 { stop-color: var(--cloud); transition: stop-color 1.2s; } .cg1 { stop-color: var(--cloud-lo); transition: stop-color 1.2s; }
-.c1 { left: -4%; top: 26%; width: 46%; } .c2 { left: 52%; top: 4%; width: 52%; animation-duration: 76s; animation-direction: alternate-reverse; } .c3 { left: 28%; top: 54%; width: 38%; animation-duration: 90s; } .c4 { left: 34%; top: 0; width: 26%; opacity: .5; animation-duration: 110s; }
 /* سماء أقرب للواقع: وهج الشمس والأشعة والضباب عند الأفق وظلال الغيم، وظلال البيوت على الأرض */
 .hero { --cloud-hi: var(--cream-50); --cloud-lo: var(--charcoal-100); --cloud-sh: #3A353022; --haze: #F7F1E6cc; --sh-skew: -14deg; --sh-len: .5; --sh-o: .22; --pool-o: 0; --sk-h: clamp(150px, 19vw, 280px); }
 :root[data-tod=dawn] .hero { --cloud-lo: var(--clay-200); --haze: #CB9375aa; --sh-skew: -24deg; --sh-len: .7; --sh-o: .22; --pool-o: .3; }
@@ -178,6 +176,13 @@ html:not(.js) .orb { pointer-events: none; }
   :root[data-tod=night] .hero { --cloud-hi: var(--charcoal); --cloud-lo: var(--charcoal-700); --cloud-sh: #1D1A1866; --haze: #1F4D3A66; }
 }
 .sun-glow { position: absolute; left: 0; top: 0; pointer-events: none; transition: transform 1.4s cubic-bezier(.4, 0, .2, 1); width: 560px; height: 560px; transform: translate(calc(var(--ox) * 100cqw + var(--orb) / 2 - 280px), calc(var(--oy) * 100cqh + var(--orb) / 2 - 280px)); background: radial-gradient(circle, var(--glow), transparent 62%); }
+.clouds { position: absolute; inset: 0; overflow: hidden; }
+/* الغيمة صورة شفافة تُلوَّن بتدرّج من ألوان الوقت (--cloud للأعلى و--cloud-lo للأسفل)، وتعبر السماء ببطء */
+.cloud { position: absolute; left: 0; display: block; aspect-ratio: 640 / 260; background: linear-gradient(180deg, var(--cloud-hi) 0%, var(--cloud) 34%, var(--cloud-lo) 100%); -webkit-mask: var(--shape) center / 100% 100% no-repeat; mask: var(--shape) center / 100% 100% no-repeat; animation: hfly var(--fly, 140s) linear infinite; animation-delay: var(--lag, 0s); will-change: transform; }
+.c1 { --shape: url('/brand/cloud-1.png'); top: 26%; width: 46%; --fly: 130s; --lag: -40s; }
+.c2 { --shape: url('/brand/cloud-2.png'); top: 4%; width: 54%; --fly: 170s; --lag: -120s; }
+.c3 { --shape: url('/brand/cloud-3.png'); top: 54%; width: 40%; --fly: 150s; --lag: -90s; }
+.c4 { --shape: url('/brand/cloud-1.png'); top: 0; width: 26%; opacity: .55; --fly: 210s; --lag: -20s; }
 .haze { position: absolute; inset-inline: 0; bottom: calc(var(--sk-h) * .5); height: clamp(150px, 24vw, 300px); background: linear-gradient(to top, var(--haze), transparent); pointer-events: none; z-index: 0; }
 .ss { stroke: var(--cream-50); stroke-width: 1.4; stroke-linecap: round; opacity: 0; animation: hshoot 11s ease-in infinite; }
 .ss2 { animation-delay: 5.5s; animation-duration: 15s; }
@@ -218,7 +223,7 @@ html:not(.js) .tod-row { display: none; }
   .sky { height: auto; inset: 0; }
   .sky { --orb: 110px; }
   .stars circle { transform-box: fill-box; transform-origin: center; transform: scale(.45); }
-  .c1 { left: -1%; top: 24%; width: 26%; } .c2 { left: 60%; top: 3%; width: 26%; } .c3 { left: 24%; top: 50%; width: 24%; } .c4 { left: 38%; top: 2%; width: 13%; }
+  .c1 { top: 24%; width: 26%; } .c2 { top: 3%; width: 30%; } .c3 { top: 50%; width: 24%; } .c4 { top: 2%; width: 14%; }
   .hero { --ox: .1; --oy: .34; }
   :root[data-tod=dawn] .hero { --ox: .04; --oy: .6; } :root[data-tod=noon] .hero { --ox: .17; --oy: .08; } :root[data-tod=afternoon] .hero { --ox: .24; --oy: .26; }
   :root[data-tod=sunset] .hero { --ox: .3; --oy: .56; } :root[data-tod=night] .hero { --ox: .12; --oy: .14; }
@@ -476,7 +481,7 @@ tr:last-child td { border-bottom: 0; }
 .sp { transform-box: fill-box; transform-origin: center; animation: msp 12s linear infinite; }
 .mrip { transform-box: fill-box; transform-origin: center; }
 @keyframes htw { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-@keyframes hdrift { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
+@keyframes hfly { from { transform: translateX(-60vw); } to { transform: translateX(110vw); } }
 @keyframes hspin { to { transform: rotate(360deg); } }
 @keyframes hshoot { 0%, 86% { opacity: 0; transform: translate(0, 0); } 90% { opacity: .95; } 100% { opacity: 0; transform: translate(-70px, 28px); } }
 @keyframes hpulse { 0% { transform: scale(1); } 35% { transform: scale(1.14); } 100% { transform: scale(1); } }
