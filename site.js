@@ -81,6 +81,27 @@
     }
   }
 
+  // ───── الموشن جرافيك: كل مشهد يبدأ حين يظهر، ويُعاد في حلقة هادئة، ويتوقف حين يغيب. بلا JavaScript أو مع تقليل الحركة يبقى المشهد مرسومًا كاملًا ─────
+  const mgs = $$('[data-mg]');
+  if (mgs.length && !reduce && 'IntersectionObserver' in window) {
+    const LOOP = 12600;
+    const timers = new Map();
+    const stop = (f) => { clearTimeout(timers.get(f)); f.classList.remove('play', 'out'); f.classList.add('pre'); };
+    const start = (f) => {
+      clearTimeout(timers.get(f));
+      f.classList.remove('pre', 'out', 'play');
+      void f.getBoundingClientRect(); // تُعاد الرسوم من البداية
+      f.classList.add('play');
+      timers.set(f, setTimeout(() => {
+        f.classList.add('out');
+        timers.set(f, setTimeout(() => start(f), 500));
+      }, LOOP - 500));
+    };
+    mgs.forEach((f) => f.classList.add('pre'));
+    const mio = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) { if (!e.target.classList.contains('play')) start(e.target); } else stop(e.target); } }, { threshold: 0.3 });
+    mgs.forEach((f) => mio.observe(f));
+  }
+
   // ───── أمثلة محادثات الوكيل (توضيحية): كل مثال يبدأ حين يظهر أمام الزائر، وزر «أعد المثال» يعيده ─────
   const chats = $$('.chat').map((box) => {
     let timers = [], started = false;

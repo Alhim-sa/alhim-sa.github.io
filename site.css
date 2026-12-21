@@ -354,21 +354,107 @@ html:not(.js) .panel + .panel { margin-top: 36px; }
 .does h3 { font-size: clamp(20px, 2.2vw, 23px); margin-bottom: 6px; }
 .does p { color: var(--muted); }
 
-/* ───── services: a numbered list, the AI agent is the sixth of six ───── */
+/* ───── services: one card per service, each with its own motion graphic (the AI agent is the sixth of six) ───── */
 .svc-sec { background: var(--sand-200); --tri: var(--sand-200); }
-.svc { display: grid; gap: 0 clamp(32px, 6vw, 84px); counter-reset: sv; }
-@media (min-width: 760px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } .svc li:nth-child(even) { margin-top: 36px; } }
-.svc li { counter-increment: sv; position: relative; display: grid; gap: 8px; align-content: start; padding: 24px 0 26px; padding-inline-start: clamp(58px, 7vw, 84px); border-top: 2px dashed #3A353040; }
-.svc li::before { content: counter(sv, arabic-indic); position: absolute; inset-inline-start: 0; top: 14px; font: 700 clamp(40px, 5vw, 56px)/1 var(--fh); color: var(--clay); }
-.svc li:nth-child(3n+2)::before { color: var(--cedar); }
-.svc li:nth-child(3n)::before { color: var(--red); }
-.svc h3 { font-size: clamp(21px, 2.3vw, 25px); }
-.svc p { color: var(--muted); }
-.svc-go { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 16px var(--fh); color: var(--clay-700); }
+.svc { display: grid; gap: clamp(20px, 3vw, 34px); }
+.sv { display: grid; gap: 18px; padding: 14px; background: var(--cream-50); border: 2px solid #3A35302e; border-radius: 30px; box-shadow: 8px 10px 0 #1D1A1824; }
+.sv-t { display: grid; gap: 10px; align-content: center; justify-items: start; padding: 6px 10px 12px; }
+.sv-no { font: 700 clamp(56px, 7vw, 92px)/.85 var(--fh); direction: ltr; color: transparent; -webkit-text-stroke: 2px var(--clay); letter-spacing: .02em; }
+.sv:nth-child(3n+2) .sv-no { -webkit-text-stroke-color: var(--cedar); }
+.sv:nth-child(3n) .sv-no { -webkit-text-stroke-color: var(--red); }
+.sv h3 { font-size: clamp(24px, 2.8vw, 32px); }
+.sv p { color: var(--muted); max-width: 46ch; }
+.sv-act { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-top: 6px; }
+.svc-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 16px var(--fh); color: var(--clay-700); }
 .svc-go span { border-bottom: 2px solid var(--clay); padding-bottom: 1px; }
 .svc-go:hover span { border-bottom-color: var(--clay-700); }
 .svc-go .arr { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 [dir=rtl] .svc-go .arr { transform: scaleX(-1); }
+.svc-vid { display: inline-flex; align-items: center; min-height: 44px; font: 500 15px var(--fb); color: var(--muted); border-bottom: 1.5px dotted currentColor; }
+.svc-vid:hover { color: var(--charcoal); }
+@media (min-width: 860px) {
+  .sv { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: 34px; padding: 20px; }
+  .sv:nth-child(even) .mg { order: 2; }
+}
+@media (min-width: 1000px) {
+  /* بطاقات تتراكم أثناء التمرير: كل بطاقة جديدة تغطّي التي قبلها وتبقي حافتها ظاهرة */
+  .sv { position: sticky; top: calc(92px + var(--i, 0) * 16px); }
+  .sv.i1 { --i: 0; } .sv.i2 { --i: 1; } .sv.i3 { --i: 2; } .sv.i4 { --i: 3; } .sv.i5 { --i: 4; } .sv.i6 { --i: 5; }
+}
+
+/* ───── شريط الخدمات المتحرك تحت الواجهة ───── */
+.band { background: var(--charcoal-700); color: var(--cream); overflow: hidden; border-block: 2px solid var(--charcoal-900); }
+.band-in { display: flex; width: max-content; animation: mband 46s linear infinite; }
+.band:hover .band-in { animation-play-state: paused; }
+.band ul { display: flex; flex: none; }
+.band li { display: flex; align-items: center; gap: 30px; padding: 14px 0 14px 30px; font: 700 clamp(18px, 2vw, 22px) var(--fh); white-space: nowrap; }
+.band li::after { content: ""; width: 0; height: 0; border-inline: 7px solid transparent; border-bottom: 12px solid var(--sand); flex: none; }
+@keyframes mband { to { transform: translateX(50%); } }
+
+/* ───── الموشن جرافيك: مشهد من ثلاث خطوات لكل خدمة. يبدأ حين يظهر (site.js يضيف play) وبلا JavaScript أو مع تقليل الحركة يبقى مرسومًا كاملًا ───── */
+.mg { margin: 0; display: grid; align-content: space-between; gap: 6px; overflow: hidden; border-radius: 22px; border: 2px solid #3A353033; }
+.mg-a { background: var(--cedar-100); } .mg-b { background: var(--clay-100); } .mg-c { background: var(--charcoal-700); }
+.mg-d { background: var(--sand-200); } .mg-e { background: var(--red-100); } .mg-f { background: var(--cedar-900); }
+.mg-art { width: 100%; height: auto; transition: opacity .4s; }
+.mg.out .mg-art { opacity: 0; }
+.beats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 0 10px 12px; }
+.bt { display: grid; place-items: center; text-align: center; min-height: 44px; padding: 6px 8px; border-radius: 12px; background: var(--cream-50); color: var(--charcoal); border: 1.5px solid #3A353030; font: 700 14px/1.35 var(--fh); }
+.mg-c .bt, .mg-f .bt { background: transparent; color: var(--cream); border-color: #F7F1E64d; }
+/* ألوان الرسم: كلها من لوحة ألهِم */
+.fch { fill: var(--charcoal); } .fcd { fill: var(--charcoal-700); } .fc9 { fill: var(--charcoal-900); } .fh1 { fill: var(--charcoal-100); } .fh2 { fill: var(--charcoal-200); } .fh3 { fill: var(--charcoal-300); }
+.fcl { fill: var(--clay); } .fc7 { fill: var(--clay-700); } .fc1 { fill: var(--clay-100); } .fc2 { fill: var(--clay-200); } .fc3 { fill: var(--clay-300); }
+.fsa { fill: var(--sand); } .fs1 { fill: var(--sand-100); } .fs2 { fill: var(--sand-200); } .fs3 { fill: var(--sand-300); }
+.fce { fill: var(--cedar); } .fg7 { fill: var(--cedar-700); } .fg9 { fill: var(--cedar-900); } .fg1 { fill: var(--cedar-100); } .fg2 { fill: var(--cedar-200); } .fg3 { fill: var(--cedar-300); }
+.fre { fill: var(--red); } .fr1 { fill: var(--red-100); } .fr3 { fill: var(--red-300); }
+.fcr { fill: var(--cream-50); } .fcm { fill: var(--cream); }
+.ln { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; } .w2 { stroke-width: 2; } .w3 { stroke-width: 3; } .w4 { stroke-width: 4; }
+.sch { stroke: var(--charcoal); } .sh2 { stroke: var(--charcoal-200); } .shl { stroke: var(--charcoal-300); } .scl { stroke: var(--clay); } .ssa { stroke: var(--sand); } .sce { stroke: var(--cedar); }
+.scr { stroke: var(--cream-50); } .scm { stroke: var(--cream); }
+.dsh { stroke-dasharray: 6 7; }
+.bd { stroke: #3A35302e; stroke-width: 2; } .bs { stroke: var(--sand-700); stroke-width: 2; } .bs2 { stroke: var(--cedar-300); stroke-width: 2; }
+.dim { fill-opacity: .62; }
+/* تأخير البدء: tN = N ثانية، sN = N من عشرة */
+.t0 { --t: 0s; } .t1 { --t: 1s; } .t2 { --t: 2s; } .t3 { --t: 3s; } .t4 { --t: 4s; } .t5 { --t: 5s; } .t6 { --t: 6s; } .t7 { --t: 7s; } .t8 { --t: 8s; } .t9 { --t: 9s; } .t10 { --t: 10s; } .t11 { --t: 11s; }
+.s1 { --s: .1s; } .s2 { --s: .2s; } .s3 { --s: .3s; } .s4 { --s: .4s; } .s5 { --s: .5s; } .s6 { --s: .6s; } .s7 { --s: .7s; } .s8 { --s: .8s; } .s9 { --s: .9s; }
+.fd, .rs, .pp, .sl, .sx, .gx, .gy, .dr { transform-box: fill-box; transform-origin: center; }
+.gx { transform-origin: 100% 50%; } .gy { transform-origin: 50% 100%; }
+.dr { stroke-dasharray: 1; }
+.head { transform: translateX(410px); } .mrip, .dots { opacity: 0; }
+.pre :is(.fd, .rs, .pp, .sl, .sx, .head) { opacity: 0; }
+.pre .gx { transform: scaleX(0); } .pre .gy { transform: scaleY(0); } .pre .dr { stroke-dashoffset: 1; }
+.play :is(.fd, .rs, .pp, .sl, .sx, .gx, .gy, .dr) { animation-delay: calc(var(--t, 0s) + var(--s, 0s)); animation-fill-mode: both; animation-timing-function: ease-out; animation-duration: .6s; }
+.play .fd { animation-name: mfd; } .play .rs { animation-name: mrs; } .play .pp { animation-name: mpp; animation-duration: .5s; }
+.play .sl { animation-name: msl; } .play .sx { animation-name: msr; } .play .gx { animation-name: mgx; } .play .gy { animation-name: mgy; animation-duration: .7s; }
+.play .dr { animation-name: mdr; animation-duration: .8s; }
+.play .bt { animation: mbt 4s both; animation-delay: var(--t); }
+.play .bt.last { animation-name: mbtl; }
+.mg-c.play .bt, .mg-f.play .bt { animation-name: mbtd; }
+.mg-c.play .bt.last, .mg-f.play .bt.last { animation-name: mbtdl; }
+.play .pen { animation: mpen 3.4s linear 4.2s both; }
+.play .mcir { animation: mcir 3s ease-in-out 4.6s both; } .play .mtri { animation: mtri 3s ease-in-out 4.6s both; }
+.play .head { animation: mhead 3.6s linear 4.4s both; }
+.play .mrip { animation: mrip 1.2s ease-out 9.6s both; }
+.play .dots { animation: mdots 1.2s ease-in-out 4.6s both; }
+.pen, .mcir, .mtri { transform-box: fill-box; }
+.pen { opacity: 0; } .mtri { transform-origin: center; }
+@keyframes mfd { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mrs { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes mpp { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes msl { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes msr { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes mgx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mgy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes mdr { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mbt { 0% { background: var(--cream-50); color: var(--charcoal); } 6%, 94% { background: var(--charcoal); color: var(--cream); } 100% { background: var(--cream-50); color: var(--charcoal); } }
+@keyframes mbtl { 0% { background: var(--cream-50); color: var(--charcoal); } 6%, 100% { background: var(--charcoal); color: var(--cream); } }
+@keyframes mbtd { 0% { background: transparent; color: var(--cream); } 6%, 94% { background: var(--sand); color: var(--charcoal-900); } 100% { background: transparent; color: var(--cream); } }
+@keyframes mbtdl { 0% { background: transparent; color: var(--cream); } 6%, 100% { background: var(--sand); color: var(--charcoal-900); } }
+@keyframes mpen { 0% { opacity: 0; transform: translate(290px, 69px); } 2.9% { opacity: 1; transform: translate(284px, 69px); } 20.6% { transform: translate(164px, 69px); } 23.5% { transform: translate(284px, 103px); } 38.2% { transform: translate(94px, 103px); } 38.5% { transform: translate(284px, 123px); } 52.9% { transform: translate(84px, 123px); } 53.2% { transform: translate(284px, 143px); } 67.6% { transform: translate(114px, 143px); } 67.9% { transform: translate(284px, 163px); } 82.4% { transform: translate(88px, 163px); } 82.7% { transform: translate(284px, 183px); } 97% { opacity: 1; transform: translate(164px, 183px); } 100% { opacity: 0; transform: translate(164px, 183px); } }
+@keyframes mcir { from { transform: translateX(-60px); } to { transform: translateX(210px); } }
+@keyframes mtri { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes mhead { 0% { opacity: 1; transform: translateX(70px); } 100% { opacity: 1; transform: translateX(410px); } }
+@keyframes mrip { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes mdots { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
 
 /* ───── dark sections (charcoal ground, cream ink, sand accent) ───── */
 .dark { background: var(--charcoal-700); color: var(--cream); }
