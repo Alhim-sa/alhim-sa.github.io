@@ -79,16 +79,17 @@
       <div class="orb" id="orb" data-side="l">
         <svg viewBox="-50 -50 100 100" focusable="false" aria-hidden="true">
           <defs>
-            <radialGradient id="sunhl"><stop class="g-hi" offset="0" stop-opacity=".75"/><stop class="g-hi" offset="1" stop-opacity="0"/></radialGradient>
+            <radialGradient id="sunhl"><stop class="g-hi" offset="0" stop-opacity=".8"/><stop class="g-hi" offset=".4" stop-opacity=".22"/><stop class="g-hi" offset="1" stop-opacity="0"/></radialGradient>
+            <radialGradient id="sunhalo"><stop class="g-s" offset=".3" stop-opacity=".5"/><stop class="g-s" offset=".6" stop-opacity=".16"/><stop class="g-s" offset="1" stop-opacity="0"/></radialGradient>
             <radialGradient id="moonhalo"><stop class="g-mo" offset=".4" stop-opacity=".55"/><stop class="g-mo" offset="1" stop-opacity="0"/></radialGradient>
             <radialGradient id="moonlimb" cx=".42" cy=".4" r=".62"><stop class="g-sh" offset=".6" stop-opacity="0"/><stop class="g-sh" offset="1" stop-opacity=".38"/></radialGradient>
             <clipPath id="moonclip"><path id="mn-clip" d="M0-21A21 21 0 0 1 0 21A10.5 21 0 0 0 0-21Z"/></clipPath>
           </defs>
           <g class="sun">
-            <circle class="ring" r="30"/>
-            <g class="rays ln"><path d="M0-34V-44M0 34V44M-34 0H-44M34 0H44M-24-24l-7-7M24 24l7 7M-24 24l-7 7M24-24l7-7"/></g>
-            <circle class="disc" r="21"/>
-            <circle r="21" fill="url(#sunhl)"/>
+            <circle r="60" fill="url(#sunhalo)"/>
+            <circle class="s-rim" r="31"/>
+            <circle class="disc" r="26"/>
+            <circle r="26" fill="url(#sunhl)"/>
           </g>
           <g class="moon">
             <circle id="mn-halo" r="48" fill="url(#moonhalo)" opacity=".6"/>
