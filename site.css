@@ -7,6 +7,7 @@
 
 
 @property --sky-a { syntax: '<color>'; inherits: true; initial-value: #DDE4E1; }
+@property --haze { syntax: '<color>'; inherits: true; initial-value: #F7F1E6cc; }
 @property --sky-b { syntax: '<color>'; inherits: true; initial-value: #F9F4EB; }
 
 :root {
@@ -113,7 +114,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 560px) { .nav-end > .btn { display: none; } .brand img { height: 40px; } }
 
 /* ───── hero: مشهد يتغيّر مع وقت الزائر (فجر، صباح، ظهر، عصر، غروب، ليل). بلا JavaScript يبقى مشهد الصباح ───── */
-.hero { position: relative; overflow: hidden; padding: 196px 0 0; color: var(--ink); background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); transition: --sky-a 1.2s, --sky-b 1.2s;
+.hero { position: relative; overflow: hidden; padding: 196px 0 0; color: var(--ink); background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); background: linear-gradient(180deg, var(--sky-a) 0%, color-mix(in srgb, var(--sky-a) 52%, var(--sky-b)) 48%, var(--sky-b) 100%); transition: --sky-a 1.2s, --sky-b 1.2s, --haze 1.2s;
   --sk-b: var(--clay); --sk-d: var(--clay-700); --sk-t: var(--cedar); --sk-k: var(--cedar-700); --sk-w: var(--cream); --sk-l: var(--sand-300); --sk-g: #D9B37A66;
   --sky-a: var(--cedar-100); --sky-b: var(--sand-100); --em: var(--clay-700); --eye: var(--cedar); --halo: var(--cream-50);
   --chip-bg: var(--sand-200); --chip-ink: var(--charcoal); --chip-bd: #3A353038;
@@ -136,20 +137,61 @@ button, input, select, textarea { font: inherit; color: inherit; }
   --n2: var(--sand); --sun: var(--sand); --glow: #F7F1E633; --cloud: var(--charcoal); --ox: .7; --oy: .2; --oz: .9; }
 .sky { position: absolute; inset: 0 0 auto 0; height: 224px; container-type: size; pointer-events: none; z-index: 0; }
 /* المباني والشجر في أسفل الواجهة: ألوانها تتبدّل مع وقت اليوم (الأدوار --sk-*)، وفي النمط الداكن تخفت قليلًا */
-.skyline { position: relative; z-index: 1; display: block; width: 100%; height: clamp(150px, 19vw, 280px); margin-top: -4px; pointer-events: none; filter: brightness(var(--dim)); transition: filter 1.2s; }
+.skyline { position: relative; z-index: 1; display: block; width: 100%; height: var(--sk-h); margin-top: -4px; pointer-events: none; filter: brightness(var(--dim)); transition: filter 1.2s; }
 .skyline path, .skyline rect, .skyline circle { transition: fill 1.2s; }
 .sk-b { fill: var(--sk-b); } .sk-d { fill: var(--sk-d); } .sk-t { fill: var(--sk-t); } .sk-k { fill: var(--sk-k); } .sk-w { fill: var(--sk-w); } .sk-l { fill: var(--sk-l); filter: drop-shadow(0 0 4px var(--sk-g)); transition: fill 1.2s, filter 1.2s; }
 .sk-door { filter: drop-shadow(0 0 8px var(--sk-g)) drop-shadow(0 2px 14px var(--sk-g)); }
-.orb { position: absolute; left: 0; top: 0; width: 70px; height: 70px; overflow: visible; transform: translate(calc(var(--ox) * 100cqw), calc(var(--oy) * 100cqh)) scale(var(--oz)); transition: transform 1.4s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 0 22px var(--glow)); }
+.orb { position: absolute; left: 0; top: 0; width: var(--orb); height: var(--orb); transform: translate(calc(var(--ox) * 100cqw), calc(var(--oy) * 100cqh)) scale(var(--oz)); transition: transform 1.4s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 0 22px var(--glow)); pointer-events: auto; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.orb svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.orb:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+html:not(.js) .orb { pointer-events: none; }
+.sky { --orb: 70px; }
 .orb .sun, .orb .moon { transition: opacity .9s; transform-box: fill-box; transform-origin: center; }
 .orb .moon { opacity: 0; }
 .orb .disc { fill: var(--sun); transition: fill 1.2s; } .orb .ring { stroke: var(--sun); fill: none; stroke-width: 3; opacity: .5; transition: stroke 1.2s; } .orb .rays { stroke: var(--sun); transition: stroke 1.2s; }
 .orb .mn { fill: var(--cream-200); }
+.orb .mn-b { fill: var(--cream-200); opacity: .14; stroke: var(--cream-200); stroke-opacity: .3; stroke-width: .8; }
+.orb .cr { fill: var(--charcoal-300); }
+.g-hi { stop-color: var(--cream-50); } .g-mo { stop-color: var(--cream); } .g-sh { stop-color: var(--charcoal-900); }
 :root[data-tod=night] .hero .orb .sun { opacity: 0; } :root[data-tod=night] .hero .orb .moon { opacity: 1; }
 .stars { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
 :root[data-tod=night] .hero .stars { opacity: 1; }
 .clouds { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: .9; }
-.cl { fill: var(--cloud); transition: fill 1.2s; }
+.cl { fill: var(--cloud); filter: drop-shadow(0 3px 0 var(--cloud-sh)); transition: fill 1.2s; }
+/* سماء أقرب للواقع: وهج الشمس والأشعة والضباب عند الأفق وظلال الغيم، وظلال البيوت على الأرض */
+.hero { --cloud-sh: #3A353022; --haze: #F7F1E6cc; --ray: #D9B37A55; --ray-o: .35; --sh-skew: -24deg; --sh-len: .6; --sh-o: .3; --pool-o: 0; --sk-h: clamp(150px, 19vw, 280px); }
+:root[data-tod=dawn] .hero { --haze: #CB9375aa; --ray: #CB937566; --ray-o: .55; --sh-skew: -42deg; --sh-len: 1; --sh-o: .28; --pool-o: .3; }
+:root[data-tod=noon] .hero { --haze: #F9F4EBcc; --ray-o: .14; --sh-skew: 0deg; --sh-len: .2; --sh-o: .34; }
+:root[data-tod=afternoon] .hero { --haze: #F0E1CAcc; --ray: #E4CAA277; --ray-o: .32; --sh-skew: 28deg; --sh-len: .6; --sh-o: .3; --pool-o: .12; }
+:root[data-tod=sunset] .hero { --haze: #E4CAA2e6; --ray: #B3262E44; --ray-o: .5; --sh-skew: 46deg; --sh-len: 1; --sh-o: .32; --pool-o: .55; }
+:root[data-tod=night] .hero { --cloud-sh: #1D1A1866; --haze: #1F4D3A66; --ray-o: 0; --sh-skew: -12deg; --sh-len: .45; --sh-o: .24; --pool-o: .8; }
+@supports (color: light-dark(#1D1A18, #F7F1E6)) {
+  .hero { --cloud-sh: light-dark(#3A353022, #1D1A1866); --haze: light-dark(#F7F1E6cc, #173A2C99); }
+  :root[data-tod=dawn] .hero { --haze: light-dark(#CB9375aa, #5A321Dcc); }
+  :root[data-tod=noon] .hero { --haze: light-dark(#F9F4EBcc, #1F4D3A66); }
+  :root[data-tod=afternoon] .hero { --haze: light-dark(#F0E1CAcc, #5A321Daa); }
+  :root[data-tod=sunset] .hero { --haze: light-dark(#E4CAA2e6, #5A1317bb); }
+  :root[data-tod=night] .hero { --cloud-sh: #1D1A1866; --haze: #1F4D3A66; }
+}
+.sun-glow, .sun-rays { position: absolute; left: 0; top: 0; pointer-events: none; transition: transform 1.4s cubic-bezier(.4, 0, .2, 1), opacity 1.2s; }
+.sun-glow { width: 560px; height: 560px; transform: translate(calc(var(--ox) * 100cqw + var(--orb) / 2 - 280px), calc(var(--oy) * 100cqh + var(--orb) / 2 - 280px)); background: radial-gradient(circle, var(--glow), transparent 62%); }
+.sun-rays { width: 1000px; height: 1000px; transform: translate(calc(var(--ox) * 100cqw + var(--orb) / 2 - 500px), calc(var(--oy) * 100cqh + var(--orb) / 2 - 500px)); opacity: var(--ray-o); }
+.sun-rays::before { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg, var(--ray) 0deg 1.4deg, transparent 1.4deg 8deg); -webkit-mask-image: radial-gradient(circle, #1D1A18 0, transparent 58%); mask-image: radial-gradient(circle, #1D1A18 0, transparent 58%); animation: hspin 160s linear infinite; }
+.haze { position: absolute; inset-inline: 0; bottom: calc(var(--sk-h) * .5); height: clamp(150px, 24vw, 300px); background: linear-gradient(to top, var(--haze), transparent); pointer-events: none; z-index: 0; }
+.cl.far { opacity: .55; }
+.cd4 { animation: hdrift 90s ease-in-out infinite alternate; }
+.ss { stroke: var(--cream-50); stroke-width: 1.4; stroke-linecap: round; opacity: 0; animation: hshoot 11s ease-in infinite; }
+.ss2 { animation-delay: 5.5s; animation-duration: 15s; }
+.ground { position: relative; z-index: 1; height: clamp(46px, 7vw, 92px); overflow: hidden; background: var(--sk-b); background: linear-gradient(180deg, var(--sk-d) 0, var(--sk-d) 5px, color-mix(in srgb, var(--sk-b) 55%, var(--bg)) 5px, color-mix(in srgb, var(--sk-b) 18%, var(--bg)) 100%); pointer-events: none; }
+.ground .skyline { position: absolute; inset-inline: 0; top: calc(var(--sk-h) * -1); margin-top: 0; }
+.ground .refl { transform-origin: 50% 100%; transform: scaleY(calc(var(--sh-len) * -1)) skewX(var(--sh-skew)); filter: brightness(0) blur(1.6px); opacity: var(--sh-o); -webkit-mask-image: linear-gradient(to top, #1D1A18 0, transparent 78%); mask-image: linear-gradient(to top, #1D1A18 0, transparent 78%); transition: transform 1.4s cubic-bezier(.4, 0, .2, 1), opacity 1.2s; }
+.ground .pools { transform-origin: 50% 100%; transform: scaleY(-1); filter: blur(5px); opacity: var(--pool-o); transition: opacity 1.2s; }
+.sk-pool { fill: var(--sk-l); }
+.orb-tip { position: absolute; top: calc(100% + 12px); left: 0; z-index: 4; width: max-content; max-width: min(310px, 78vw); padding: 7px 14px; text-wrap: balance; border-radius: 12px 4px 12px 4px; background: var(--charcoal); color: var(--cream); border: 1.5px solid #F7F1E64d; font: 600 14px/1.5 var(--fb); text-align: start; opacity: 0; transform: translateY(-4px) scale(.96); transition: opacity .25s, transform .25s; pointer-events: none; filter: none; }
+.orb[data-side=r] .orb-tip { left: auto; right: calc(var(--orb) * .12); }
+.sky-orb:has(.orb.tip, .orb:hover, .orb:focus-visible) { z-index: 3; }
+.orb:hover .orb-tip, .orb:focus-visible .orb-tip, .orb.tip .orb-tip { opacity: 1; transform: none; }
+.orb.pulse svg { animation: hpulse .9s ease-out; }
 .hero-copy { position: relative; z-index: 2; max-width: 760px; padding-bottom: 34px; }
 .hero-copy h1, .hero-copy > p { text-shadow: 0 0 18px var(--halo), 0 0 4px var(--halo); }
 .hero-copy h1, .hero-copy > p, .eyebrow, .greet, .chips li { transition: color 1.2s, background-color 1.2s, border-color 1.2s; }
@@ -175,11 +217,13 @@ html:not(.js) .tod-row { display: none; }
 @media (min-width: 900px) {
   .hero { min-height: min(86vh, 740px); padding-top: clamp(44px, 7vw, 92px); }
   .sky { height: auto; inset: 0; }
-  .orb { width: 110px; height: 110px; }
+  .sky { --orb: 110px; }
   .stars circle { transform-box: fill-box; transform-origin: center; transform: scale(.45); }
   .hero { --ox: .1; --oy: .34; }
   :root[data-tod=dawn] .hero { --ox: .04; --oy: .6; } :root[data-tod=noon] .hero { --ox: .17; --oy: .08; } :root[data-tod=afternoon] .hero { --ox: .24; --oy: .26; }
   :root[data-tod=sunset] .hero { --ox: .3; --oy: .56; } :root[data-tod=night] .hero { --ox: .12; --oy: .14; }
+  /* على الشاشة الكبيرة تقف الشمس دائمًا في الجهة اليسرى، فتميل الظلال إلى اليمين */
+  :root[data-tod=afternoon] .hero { --sh-skew: -22deg; } :root[data-tod=sunset] .hero { --sh-skew: -40deg; }
 }
 
 /* ───── sections ───── */
@@ -428,7 +472,7 @@ tr:last-child td { border-bottom: 0; }
 .tw { animation: htw 2.6s ease-in-out infinite; animation-delay: var(--s, 0s); }
 .cd { animation: hdrift 52s ease-in-out infinite alternate; } .cd2 { animation-duration: 64s; animation-direction: alternate-reverse; } .cd3 { animation-duration: 78s; }
 .orb .rays { transform-box: fill-box; transform-origin: center; animation: hspin 90s linear infinite; }
-.orb .cr { fill: var(--charcoal-100); opacity: .55; }
+.orb .cr { opacity: .4; }
 .wv { animation: mwv 1.6s ease-in-out infinite; animation-delay: var(--s, 0s); }
 .fl { animation: mfl 3s ease-in-out infinite; }
 .sp { transform-box: fill-box; transform-origin: center; animation: msp 12s linear infinite; }
@@ -436,6 +480,8 @@ tr:last-child td { border-bottom: 0; }
 @keyframes htw { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 @keyframes hdrift { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
 @keyframes hspin { to { transform: rotate(360deg); } }
+@keyframes hshoot { 0%, 86% { opacity: 0; transform: translate(0, 0); } 90% { opacity: .95; } 100% { opacity: 0; transform: translate(-70px, 28px); } }
+@keyframes hpulse { 0% { transform: scale(1); } 35% { transform: scale(1.14); } 100% { transform: scale(1); } }
 @keyframes mwv { 0%, 100% { opacity: .22; } 50% { opacity: 1; } }
 @keyframes mfl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 @keyframes msp { to { transform: rotate(360deg); } }

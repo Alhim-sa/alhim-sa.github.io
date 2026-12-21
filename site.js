@@ -105,7 +105,51 @@
       root.setAttribute('data-tod', p);
       if (greet) greet.textContent = WORDS[p];
       for (const b of todBtns) b.setAttribute('aria-pressed', String(b.dataset.tod === p));
+      if (orb && tip) { const t = orbText(p); tip.textContent = t; orb.setAttribute('aria-label', t); }
     };
+    // الشمس والقمر: ينقر الزائر أو يمرّر فيرى وصف الوقت، وفي الليل طور القمر الحقيقي كما هو في تاريخ جهازه
+    const orb = $('#orb');
+    const tip = $('#orb-tip');
+    const SUN = { dawn: 'الفجر: الشمس على وشك الشروق', morning: 'الصباح: الشمس ترتفع ببطء', noon: 'الظهيرة: الشمس في أعلى السماء', afternoon: 'العصر: الشمس تميل نحو الغرب', sunset: 'الغروب: آخر ضوء في اليوم' };
+    const SYN = 29.530588853;
+    const lunar = (d) => { const age = ((((d.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % SYN) + SYN) % SYN; const p = age / SYN; const k = Math.cos(2 * Math.PI * p); return { p, k, lit: (1 - k) / 2 }; };
+    const moonName = (p) => (p < 0.03 || p > 0.97 ? 'محاق' : p < 0.22 ? 'هلال متزايد' : p < 0.28 ? 'تربيع أول' : p < 0.47 ? 'أحدب متزايد' : p <= 0.53 ? 'بدر كامل' : p < 0.72 ? 'أحدب متناقص' : p < 0.78 ? 'تربيع أخير' : 'هلال متناقص');
+    const drawMoon = () => {
+      const m = lunar(new Date());
+      const rx = (21 * Math.abs(m.k)).toFixed(2);
+      const d = `M0-21A21 21 0 0 1 0 21A${rx} 21 0 0 ${m.k > 0 ? 0 : 1} 0-21Z`;
+      const flip = m.p < 0.5 ? '' : 'scale(-1 1)';
+      for (const id of ['mn-lit', 'mn-clip']) { const n = document.getElementById(id); if (n) { n.setAttribute('d', d); if (flip) n.setAttribute('transform', flip); else n.removeAttribute('transform'); } }
+      const halo = document.getElementById('mn-halo');
+      if (halo) halo.setAttribute('opacity', (0.15 + 0.85 * m.lit).toFixed(2));
+      return `القمر الليلة: ${moonName(m.p)}، مضاء ${Math.round(m.lit * 100).toLocaleString('ar-EG')}٪`;
+    };
+    let tipTimer = 0;
+    const showTip = () => {
+      if (!orb) return;
+      const r = orb.getBoundingClientRect();
+      orb.setAttribute('data-side', r.left + r.width / 2 > window.innerWidth / 2 ? 'r' : 'l');
+    };
+    if (orb && tip) {
+      orb.setAttribute('role', 'button');
+      orb.setAttribute('tabindex', '0');
+      orb.addEventListener('mouseenter', showTip);
+      orb.addEventListener('focus', showTip);
+      const poke = () => {
+        showTip();
+        orb.classList.remove('pulse');
+        void orb.getBoundingClientRect();
+        orb.classList.add('pulse', 'tip');
+        clearTimeout(tipTimer);
+        tipTimer = setTimeout(() => orb.classList.remove('tip', 'pulse'), 4200);
+      };
+      orb.addEventListener('click', poke);
+      orb.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); }
+        else if (e.key === 'Escape') orb.classList.remove('tip');
+      });
+    }
+    const orbText = (p) => (p === 'night' ? drawMoon() : SUN[p] || SUN.morning);
     setPhase(root.getAttribute('data-tod') || phaseNow());
     for (const b of todBtns) b.addEventListener('click', () => { chosen = true; setPhase(b.dataset.tod); });
     // زائر ترك الصفحة مفتوحة: تتبدّل الواجهة مع الوقت ما لم يختر هو بنفسه
