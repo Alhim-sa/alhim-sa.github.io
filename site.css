@@ -114,14 +114,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ───── hero: مشهد يتغيّر مع وقت الزائر (فجر، صباح، ظهر، عصر، غروب، ليل). بلا JavaScript يبقى مشهد الصباح ───── */
 .hero { position: relative; overflow: hidden; padding: 196px 0 0; color: var(--ink); background: linear-gradient(180deg, var(--sky-a), var(--sky-b)); transition: --sky-a 1.2s, --sky-b 1.2s;
-  --sk-b: var(--clay); --sk-d: var(--clay-700); --sk-t: var(--cedar); --sk-k: var(--cedar-700); --sk-w: var(--cream);
+  --sk-b: var(--clay); --sk-d: var(--clay-700); --sk-t: var(--cedar); --sk-k: var(--cedar-700); --sk-w: var(--cream); --sk-l: var(--sand); --sk-g: transparent;
   --sky-a: var(--cedar-100); --sky-b: var(--sand-100); --em: var(--clay-700); --eye: var(--cedar); --halo: var(--cream-50);
   --chip-bg: var(--sand-200); --chip-ink: var(--charcoal); --chip-bd: #3A353038;
   --sun: var(--sand); --glow: #D9B37A99; --cloud: var(--cream-50); --ox: .2; --oy: .36; --oz: 1; }
-:root[data-tod=dawn] .hero { --sk-b: var(--clay-300); --sk-d: var(--clay); --sk-t: var(--cedar-300); --sk-k: var(--cedar); --sk-w: var(--cream-50); --sky-b: var(--clay-200); --sun: var(--clay); --glow: #CB937599; --ox: .04; --oy: .62; --cloud: var(--clay-100); }
+:root[data-tod=dawn] .hero { --sk-b: var(--clay-300); --sk-d: var(--clay); --sk-t: var(--cedar-300); --sk-k: var(--cedar); --sk-w: var(--cream-50); --sk-l: var(--sand-300); --sky-b: var(--clay-200); --sun: var(--clay); --glow: #CB937599; --ox: .04; --oy: .62; --cloud: var(--clay-100); }
 :root[data-tod=noon] .hero { --sk-b: var(--sand); --sk-d: var(--sand-700); --sk-t: var(--cedar); --sk-k: var(--cedar-700); --sk-w: var(--cream-50); --sky-a: var(--cedar-200); --sky-b: var(--cream-50); --glow: #D9B37A99; --ox: .45; --oy: .1; }
-:root[data-tod=afternoon] .hero { --sk-b: var(--clay); --sk-d: var(--clay-900); --sk-t: var(--cedar-700); --sk-k: var(--cedar-900); --sk-w: var(--sand-100); --sky-a: var(--sand-200); --sky-b: var(--sand-300); --sun: var(--clay); --glow: #B5653A66; --ox: .68; --oy: .32; --cloud: var(--sand-100); }
-:root[data-tod=sunset] .hero { --sk-b: var(--clay-700); --sk-d: var(--clay-900); --sk-t: var(--cedar-900); --sk-k: var(--charcoal-900); --sk-w: var(--sand-300); --sky-a: var(--red-100); --sky-b: var(--sand-300); --sun: var(--red); --glow: #B3262E55; --ox: .84; --oy: .56; --oz: 1.25; --cloud: var(--clay-100); }
+:root[data-tod=afternoon] .hero { --sk-b: var(--clay); --sk-d: var(--clay-900); --sk-t: var(--cedar-700); --sk-k: var(--cedar-900); --sk-w: var(--sand-100); --sk-l: var(--sand-300); --sky-a: var(--sand-200); --sky-b: var(--sand-300); --sun: var(--clay); --glow: #B5653A66; --ox: .68; --oy: .32; --cloud: var(--sand-100); }
+:root[data-tod=sunset] .hero { --sk-b: var(--clay-700); --sk-d: var(--clay-900); --sk-t: var(--cedar-900); --sk-k: var(--charcoal-900); --sk-w: var(--sand-300); --sk-l: var(--sand-100); --sk-g: #D9B37Acc; --sky-a: var(--red-100); --sky-b: var(--sand-300); --sun: var(--red); --glow: #B3262E55; --ox: .84; --oy: .56; --oz: 1.25; --cloud: var(--clay-100); }
 /* الظلام الداكن للأوقات النهارية: الأدوار (ink وغيرها) تتبع النمط من الجذر، وهنا لا نغيّر إلا ألوان السماء والشمس والغيم */
 @supports (color: light-dark(#1D1A18, #F7F1E6)) {
   .hero { --sky-a: light-dark(var(--cedar-100), var(--cedar-900)); --sky-b: light-dark(var(--sand-100), var(--cedar-700)); --em: var(--acc); --eye: light-dark(var(--cedar), var(--sand)); --halo: light-dark(var(--cream-50), var(--charcoal-900));
@@ -131,14 +131,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   :root[data-tod=afternoon] .hero { --sky-a: light-dark(var(--sand-200), var(--clay-900)); --sky-b: light-dark(var(--sand-300), var(--charcoal-700)); --sun: light-dark(var(--clay), var(--clay-300)); --glow: light-dark(#B5653A66, #CB937566); --cloud: light-dark(var(--sand-100), var(--charcoal-300)); }
   :root[data-tod=sunset] .hero { --sky-a: light-dark(var(--red-100), var(--red-900)); --sky-b: light-dark(var(--sand-300), var(--clay-900)); --sun: light-dark(var(--red), var(--red-300)); --glow: light-dark(#B3262E55, #CA676D66); --cloud: light-dark(var(--clay-100), var(--charcoal-300)); }
 }
-:root[data-tod=night] .hero { color-scheme: dark; --sk-b: var(--charcoal); --sk-d: var(--charcoal-900); --sk-t: var(--cedar-700); --sk-k: var(--cedar-900); --sk-w: var(--sand); --sky-a: var(--cedar-900); --sky-b: var(--charcoal-700); --ink: var(--cream); --ink-2: #F7F1E6d9; --em: var(--sand); --eye: var(--sand); --halo: var(--charcoal-900); --dim: 1;
+:root[data-tod=night] .hero { color-scheme: dark; --sk-b: var(--charcoal); --sk-d: var(--charcoal-900); --sk-t: var(--cedar-700); --sk-k: var(--cedar-900); --sk-w: var(--sand-700); --sk-l: var(--cream); --sk-g: #D9B37Acc; --sky-a: var(--cedar-900); --sky-b: var(--charcoal-700); --ink: var(--cream); --ink-2: #F7F1E6d9; --em: var(--sand); --eye: var(--sand); --halo: var(--charcoal-900); --dim: 1;
   --btn: var(--sand); --btn-ink: var(--charcoal-900); --btn-h: var(--sand-300); --chip-bg: var(--charcoal); --chip-ink: var(--cream); --chip-bd: #F7F1E64d; --focus: var(--sand);
   --n2: var(--sand); --sun: var(--sand); --glow: #F7F1E633; --cloud: var(--charcoal); --ox: .7; --oy: .2; --oz: .9; }
 .sky { position: absolute; inset: 0 0 auto 0; height: 224px; container-type: size; pointer-events: none; z-index: 0; }
 /* المباني والشجر في أسفل الواجهة: ألوانها تتبدّل مع وقت اليوم (الأدوار --sk-*)، وفي النمط الداكن تخفت قليلًا */
-.skyline { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: clamp(150px, 19vw, 280px); pointer-events: none; z-index: 1; filter: brightness(var(--dim)); transition: filter 1.2s; }
-.skyline path, .skyline rect { transition: fill 1.2s; }
-.sk-b { fill: var(--sk-b); } .sk-d { fill: var(--sk-d); } .sk-t { fill: var(--sk-t); } .sk-k { fill: var(--sk-k); } .sk-w { fill: var(--sk-w); }
+.skyline { position: relative; z-index: 1; display: block; width: 100%; height: clamp(170px, 25vw, 360px); margin-top: -4px; pointer-events: none; filter: brightness(var(--dim)); transition: filter 1.2s; }
+.skyline path, .skyline rect, .skyline circle { transition: fill 1.2s; }
+.sk-b { fill: var(--sk-b); } .sk-d { fill: var(--sk-d); } .sk-t { fill: var(--sk-t); } .sk-k { fill: var(--sk-k); } .sk-w { fill: var(--sk-w); } .sk-l { fill: var(--sk-l); }
+.sk-far { opacity: .5; }
+.sk-lights { filter: drop-shadow(0 0 7px var(--sk-g)); transition: filter 1.2s; }
 .orb { position: absolute; left: 0; top: 0; width: 70px; height: 70px; overflow: visible; transform: translate(calc(var(--ox) * 100cqw), calc(var(--oy) * 100cqh)) scale(var(--oz)); transition: transform 1.4s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 0 22px var(--glow)); }
 .orb .sun, .orb .moon { transition: opacity .9s; transform-box: fill-box; transform-origin: center; }
 .orb .moon { opacity: 0; }
@@ -149,7 +151,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :root[data-tod=night] .hero .stars { opacity: 1; }
 .clouds { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: .9; }
 .cl { fill: var(--cloud); transition: fill 1.2s; }
-.hero-copy { position: relative; z-index: 2; max-width: 760px; padding-bottom: clamp(160px, 20vw, 260px); }
+.hero-copy { position: relative; z-index: 2; max-width: 760px; padding-bottom: 34px; }
 .hero-copy h1, .hero-copy > p { text-shadow: 0 0 18px var(--halo), 0 0 4px var(--halo); }
 .hero-copy h1, .hero-copy > p, .eyebrow, .greet, .chips li { transition: color 1.2s, background-color 1.2s, border-color 1.2s; }
 .tod-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 18px; }
