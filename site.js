@@ -71,6 +71,47 @@
     if (!u.hash && (u.pathname.replace(/\/+$/, '') || '/') === here && here !== '/') a.setAttribute('aria-current', 'page');
   }
 
+  // ───── النمط الداكن: يتبع جهاز الزائر، والزر في الترويسة يثبّت اختياره (المفتاح نفسه الذي تستعمله لوحة المنصة). theme.js في الرأس يضبط الوضع قبل الرسم ─────
+  const themeBtn = $('#theme');
+  const mqDark = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const currentTheme = () => root.getAttribute('data-theme') || (mqDark && mqDark.matches ? 'dark' : 'light');
+  const paintTheme = () => {
+    const dark = currentTheme() === 'dark';
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', String(dark));
+    for (const m of $$('meta[name=theme-color]')) m.setAttribute('content', dark ? '#1D1A18' : '#F7F1E6');
+  };
+  paintTheme();
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('alhim-theme', next); } catch { /* التخزين غير متاح */ }
+      paintTheme();
+    });
+  }
+  if (mqDark) {
+    const follow = () => { let saved = null; try { saved = localStorage.getItem('alhim-theme'); } catch { /* التخزين غير متاح */ } if (!saved) { root.setAttribute('data-theme', mqDark.matches ? 'dark' : 'light'); paintTheme(); } };
+    if (mqDark.addEventListener) mqDark.addEventListener('change', follow); else if (mqDark.addListener) mqDark.addListener(follow);
+  }
+
+  // ───── الواجهة الأولى تتفاعل مع وقت الزائر: فجر وصباح وظهر وعصر وغروب وليل. theme.js يضبط الوقت قبل الرسم، وهنا الأزرار والتحية وإعادة الفحص ─────
+  const todBtns = $$('.tod button');
+  if (todBtns.length) {
+    const WORDS = { dawn: 'فجرٌ جديد', morning: 'صباح الخير', noon: 'طاب يومك', afternoon: 'عصرٌ طيّب', sunset: 'مساء الخير', night: 'ليلتك سعيدة' };
+    const greet = $('#greet');
+    const phaseNow = () => { const h = new Date().getHours(); return h >= 4 && h < 6 ? 'dawn' : h >= 6 && h < 11 ? 'morning' : h >= 11 && h < 15 ? 'noon' : h >= 15 && h < 17 ? 'afternoon' : h >= 17 && h < 19 ? 'sunset' : 'night'; };
+    let chosen = false;
+    const setPhase = (p) => {
+      root.setAttribute('data-tod', p);
+      if (greet) greet.textContent = WORDS[p];
+      for (const b of todBtns) b.setAttribute('aria-pressed', String(b.dataset.tod === p));
+    };
+    setPhase(root.getAttribute('data-tod') || phaseNow());
+    for (const b of todBtns) b.addEventListener('click', () => { chosen = true; setPhase(b.dataset.tod); });
+    // زائر ترك الصفحة مفتوحة: تتبدّل الواجهة مع الوقت ما لم يختر هو بنفسه
+    setInterval(() => { if (!chosen) setPhase(phaseNow()); }, 300000);
+  }
+
   // ───── ظهور تدريجي عند التمرير ─────
   const rv = $$('.rv');
   if (rv.length) {
@@ -100,108 +141,6 @@
     mgs.forEach((f) => f.classList.add('pre'));
     const mio = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) { if (!e.target.classList.contains('play')) start(e.target); } else stop(e.target); } }, { threshold: 0.3 });
     mgs.forEach((f) => mio.observe(f));
-  }
-
-  // ───── أمثلة محادثات الوكيل (توضيحية): كل مثال يبدأ حين يظهر أمام الزائر، وزر «أعد المثال» يعيده ─────
-  const chats = $$('.chat').map((box) => {
-    let timers = [], started = false;
-    const msgs = $$('[data-step]', box);
-    const stop = () => { timers.forEach(clearTimeout); timers = []; };
-    function play() {
-      stop();
-      msgs.forEach((m) => m.classList.remove('show'));
-      msgs.forEach((m, i) => { timers.push(setTimeout(() => m.classList.add('show'), reduce ? 0 : 500 + i * 1300)); });
-    }
-    $('[data-replay]', box)?.addEventListener('click', play);
-    return { box, start() { if (started) return; started = true; play(); } };
-  });
-  if (chats.length) {
-    if (!('IntersectionObserver' in window)) chats.forEach((c) => c.start());
-    else {
-      const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { chats.find((c) => c.box === e.target)?.start(); io.unobserve(e.target); } }, { threshold: 0.3 });
-      chats.forEach((c) => io.observe(c.box));
-    }
-  }
-
-  // ───── تجربة محرّك التصميم الحقيقي ─────
-  const demo = (() => {
-    const cv = $('#d-canvas');
-    const D = window.AlhimDesign;
-    let started = false, token = 0, raf = 0;
-    const SCALE = 0.5;
-    const spec = () => ({ template: cur.tpl, size: 'square', palette: 'brand', color: $('#d-color').value, headline: $('#d-head').value, sub: $('#d-sub').value, cta: 'احجز الآن', footer: 'اسم منشأتك', motion: $('#d-motion').value, seconds: 5 });
-    const cur = { tpl: 'announce' };
-    async function still() {
-      cancelAnimationFrame(raf);
-      const my = ++token;
-      try { await D.render(cv, { ...spec(), motion: 'none' }, { scale: SCALE }); } catch { if (my === token) toast('تعذّر رسم المعاينة في متصفحك.'); }
-    }
-    async function play() {
-      cancelAnimationFrame(raf);
-      const my = ++token;
-      const s = spec();
-      if (s.motion === 'none' || reduce) { await still(); if (reduce && s.motion !== 'none') toast('الحركة متوقفة لأن جهازك يفضّل تقليل الحركة.'); return; }
-      try {
-        const pl = await D.motionPlayer(cv, s, { scale: SCALE });
-        if (my !== token) return;
-        const t0 = performance.now();
-        const tick = () => {
-          if (my !== token) return;
-          const t = (performance.now() - t0) / 1000;
-          pl.frame(t);
-          if (t < pl.duration) raf = requestAnimationFrame(tick);
-        };
-        tick();
-      } catch { toast('تعذّر تشغيل الحركة في متصفحك.'); }
-    }
-    return {
-      start() {
-        if (started || !cv) return;
-        if (!D) { cv.hidden = true; return; }
-        started = true;
-        const row = $('#d-tpl');
-        Object.entries(D.TEMPLATES).forEach(([k, v], i) => {
-          const b = doc.createElement('button');
-          b.type = 'button'; b.className = 'pill'; b.textContent = v.label; b.setAttribute('aria-pressed', String(i === 0));
-          b.addEventListener('click', () => { cur.tpl = k; $$('.pill', row).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); play(); });
-          row.append(b);
-        });
-        const sel = $('#d-motion');
-        Object.entries(D.MOTIONS).forEach(([k, v]) => { const o = doc.createElement('option'); o.value = k; o.textContent = v.label; sel.append(o); });
-        sel.value = 'rise';
-        let tm = 0;
-        const later = () => { clearTimeout(tm); tm = setTimeout(still, 160); };
-        ['d-head', 'd-sub', 'd-color'].forEach((id) => $('#' + id).addEventListener('input', later));
-        sel.addEventListener('change', play);
-        $('#d-play').addEventListener('click', play);
-        play();
-      },
-    };
-  })();
-
-  // ───── تبويبات المنصة ─────
-  const tablist = $('[role=tablist]');
-  if (tablist) {
-    const tabs = $$('[role=tab]', tablist);
-    const panels = tabs.map((t) => doc.getElementById(t.getAttribute('aria-controls')));
-    const select = (i, focus) => {
-      tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
-      if (focus) tabs[i].focus();
-      if (panels[i].querySelector('#demo')) demo.start();
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(i));
-      t.addEventListener('keydown', (e) => {
-        const rtl = getComputedStyle(tablist).direction === 'rtl';
-        const next = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1, Home: 'first', End: 'last' }[e.key];
-        if (next === undefined) return;
-        e.preventDefault();
-        select(next === 'first' ? 0 : next === 'last' ? tabs.length - 1 : (i + next + tabs.length) % tabs.length, true);
-      });
-    });
-    // فتح تبويب من الرابط (#tab-agent مثلًا)
-    const fromHash = tabs.findIndex((t) => '#' + t.id === location.hash);
-    select(fromHash >= 0 ? fromHash : 0);
   }
 
   // ───── الإعدادات الحيّة: الأسعار، الحاسبة، زر الدخول ─────

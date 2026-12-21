@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سياسة الخصوصية | ألهِم</title>
 <meta name="description" content="كيف تجمع ألهِم بياناتك وتستعملها وتحميها، ومع من نشاركها، ومدة الاحتفاظ بها، وحقوقك في نظام حماية البيانات الشخصية في المملكة العربية السعودية وكيف تمارسها.">
-<meta name="theme-color" content="#F7F1E6">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1A18" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ألهِم Alhim">
 <meta property="og:title" content="سياسة الخصوصية | ألهِم">
@@ -28,15 +30,15 @@
 <link rel="preload" href="/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/fonts/ElMessiri.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script src="/theme.js"></script>
 </head>
 <body class="page-doc">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site-hdr" id="hdr">
   <div class="wrap nav">
-    <a href="/" class="brand" aria-label="ألهِم — الصفحة الرئيسية"><img src="/brand/alhim-horizontal-ar-primary.svg" alt="" width="99" height="46"></a>
+    <a href="/" class="brand" aria-label="ألهِم — الصفحة الرئيسية"><img class="logo-l" src="/brand/alhim-horizontal-ar-primary.svg" alt="" width="99" height="46"><img class="logo-d" src="/brand/alhim-horizontal-ar-on-dark.svg" alt="" width="99" height="46" loading="lazy"></a>
     <nav class="links" id="links" aria-label="القائمة الرئيسية">
       <a href="/#services">خدماتنا</a>
-      <a href="/#agent">الوكيل الذكي</a>
       <a href="/#how">كيف نعمل</a>
       <a href="/#from-alhim">من ألهِم</a>
       <a href="/#contact">تواصل معنا</a>
@@ -44,6 +46,7 @@
     </nav>
     <div class="nav-end">
       <a href="/#contact" class="btn btn-p">اطلب خدمتك</a>
+      <button type="button" class="theme-btn" id="theme" aria-pressed="false" aria-label="النمط الداكن" title="النمط الداكن"><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       <button type="button" class="burger" id="burger" aria-controls="links" aria-expanded="false" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -175,7 +178,7 @@
           <tbody>
             <tr><td><code>alhim_session</code> (ملف ارتباط)</td><td>إبقاؤك مسجّل الدخول. HttpOnly ولا تقرؤه سكربتات الصفحة.</td><td>7 أيام</td></tr>
             <tr><td><code>alhim_oauth</code> (ملف ارتباط)</td><td>حماية عملية ربط فيسبوك وإنستغرام من التزوير (لا يُنشأ إلا عند الربط).</td><td>10 دقائق</td></tr>
-            <tr><td><code>alhim-theme</code> (تخزين محلي)</td><td>تذكّر وضع العرض الفاتح أو الداكن في لوحتك.</td><td>حتى تمسحه</td></tr>
+            <tr><td><code>alhim-theme</code> (تخزين محلي)</td><td>تذكّر وضع العرض الفاتح أو الداكن الذي تختاره في الموقع وفي لوحتك.</td><td>حتى تمسحه</td></tr>
             <tr><td><code>alhim-chat</code> (تخزين الجلسة)</td><td>حفظ آخر رسائل محادثتك مع وكيل العمليات داخل لوحتك أثناء فتح التبويب، وتُمسح عند تسجيل الخروج أو إغلاقه.</td><td>حتى إغلاق التبويب</td></tr>
             <tr><td>رمز الزائر (تخزين محلي لإطار المحادثة)</td><td>على مواقع المنشآت التي تضع الويدجت: تذكّر محادثة الزائر نفسه. عشوائي ولا يحمل هوية.</td><td>حتى يمسحه الزائر</td></tr>
           </tbody>
@@ -251,7 +254,7 @@
         <a href="/#services">التسويق الرقمي</a>
         <a href="/#services">المحتوى والموشن جرافيك</a>
         <a href="/#services">المواقع والتواصل الاجتماعي</a>
-        <a href="/#agent">الوكيل الذكي</a>
+        <a href="/#services">وكيل الذكاء الاصطناعي</a>
       </nav>
       <nav aria-label="ألهِم">
         <h2>ألهِم</h2>

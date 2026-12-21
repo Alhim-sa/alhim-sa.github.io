@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ألهِم | تسويق رقمي ومحتوى وموشن جرافيك ومواقع وإدارة حسابات التواصل</title>
 <meta name="description" content="ألهِم فريق خدمات رقمية بالعربية من السعودية ولبنان: تسويق رقمي، وكتابة محتوى، وفيديوهات موشن جرافيك، وتصميم وتطوير مواقع، وإدارة مواقع التواصل الاجتماعي، ووكيل ذكاء اصطناعي يردّ على عملائك.">
-<meta name="theme-color" content="#F7F1E6">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D1A18" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ألهِم Alhim">
 <meta property="og:title" content="ألهِم | تسويق رقمي ومحتوى وموشن جرافيك ومواقع وإدارة حسابات التواصل">
@@ -28,16 +30,16 @@
 <link rel="preload" href="/fonts/Tajawal-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/fonts/ElMessiri.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script src="/theme.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ألهِم","alternateName":"Alhim","slogan":"ألهِم عميلك","email":"alhim.dsgn@gmail.com","telephone":"+966533082575","description":"فريق خدمات رقمية بالعربية: تسويق رقمي، كتابة محتوى، فيديوهات موشن جرافيك، تصميم وتطوير مواقع، إدارة مواقع التواصل الاجتماعي، ووكيل ذكاء اصطناعي لمقدّمي الخدمات.","founder":[{"@type":"Person","name":"عبدالله سعيد الرشيد"},{"@type":"Person","name":"علي حسن المصري"}]}</script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site-hdr" id="hdr">
   <div class="wrap nav">
-    <a href="/" class="brand" aria-label="ألهِم — الصفحة الرئيسية"><img src="/brand/alhim-horizontal-ar-primary.svg" alt="" width="99" height="46"></a>
+    <a href="/" class="brand" aria-label="ألهِم — الصفحة الرئيسية"><img class="logo-l" src="/brand/alhim-horizontal-ar-primary.svg" alt="" width="99" height="46"><img class="logo-d" src="/brand/alhim-horizontal-ar-on-dark.svg" alt="" width="99" height="46" loading="lazy"></a>
     <nav class="links" id="links" aria-label="القائمة الرئيسية">
       <a href="/#services">خدماتنا</a>
-      <a href="/#agent">الوكيل الذكي</a>
       <a href="/#how">كيف نعمل</a>
       <a href="/#from-alhim">من ألهِم</a>
       <a href="/#contact">تواصل معنا</a>
@@ -45,6 +47,7 @@
     </nav>
     <div class="nav-end">
       <a href="/#contact" class="btn btn-p">اطلب خدمتك</a>
+      <button type="button" class="theme-btn" id="theme" aria-pressed="false" aria-label="النمط الداكن" title="النمط الداكن"><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
       <button type="button" class="burger" id="burger" aria-controls="links" aria-expanded="false" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -52,12 +55,48 @@
 
 <main id="main">
   <section class="hero" aria-labelledby="h1">
+    <div class="sky" aria-hidden="true">
+      <svg class="stars" viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="fcm">
+          <circle class="tw" cx="22" cy="30" r="1.3"/><circle class="tw s4" cx="58" cy="82" r="1"/><circle class="tw s8" cx="96" cy="26" r="1.5"/><circle class="tw s2" cx="132" cy="64" r=".9"/>
+          <circle class="tw s6" cx="170" cy="22" r="1.2"/><circle class="tw s3" cx="212" cy="56" r="1"/><circle class="tw s9" cx="250" cy="18" r="1.4"/><circle class="tw s5" cx="286" cy="70" r=".9"/>
+          <circle class="tw s1" cx="322" cy="30" r="1.3"/><circle class="tw s7" cx="356" cy="84" r="1"/><circle class="tw s4" cx="384" cy="24" r="1.2"/><circle class="tw s8" cx="40" cy="132" r=".9"/>
+          <circle class="tw s2" cx="118" cy="118" r="1.1"/><circle class="tw s6" cx="196" cy="104" r=".9"/><circle class="tw s3" cx="274" cy="126" r="1.2"/><circle class="tw s9" cx="340" cy="146" r="1"/>
+          <circle class="tw s5" cx="76" cy="176" r="1"/><circle class="tw s1" cx="236" cy="168" r=".9"/><circle class="tw s7" cx="372" cy="190" r="1.1"/>
+        </g>
+      </svg>
+      <svg class="clouds" viewBox="0 0 400 224" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="cd cd1"><g class="cl"><rect x="40" y="62" width="74" height="16" rx="8"/><circle cx="62" cy="62" r="11"/><circle cx="84" cy="57" r="14"/><circle cx="102" cy="64" r="9"/></g></g>
+        <g class="cd cd2"><g class="cl"><rect x="250" y="38" width="92" height="18" rx="9"/><circle cx="276" cy="38" r="12"/><circle cx="302" cy="32" r="16"/><circle cx="326" cy="40" r="10"/></g></g>
+        <g class="cd cd3"><g class="cl"><rect x="150" y="124" width="60" height="13" rx="6.500"/><circle cx="168" cy="124" r="9"/><circle cx="186" cy="120" r="11"/></g></g>
+      </svg>
+      <svg class="orb" viewBox="-50 -50 100 100" focusable="false">
+        <defs><mask id="moonm"><rect x="-50" y="-50" width="100" height="100" fill="#fff"/><circle cx="11" cy="-7" r="17" fill="#000"/></mask></defs>
+        <g class="sun">
+          <circle class="ring" r="30"/>
+          <g class="rays ln"><path d="M0-34V-44M0 34V44M-34 0H-44M34 0H44M-24-24l-7-7M24 24l7 7M-24 24l-7 7M24-24l7-7"/></g>
+          <circle class="disc" r="21"/>
+        </g>
+        <g class="moon"><circle class="mn" r="21" mask="url(#moonm)"/><circle class="cr" cx="-9" cy="8" r="2.600"/><circle class="cr" cx="-3" cy="-9" r="1.800"/></g>
+      </svg>
+    </div>
     <img class="bg back" src="/brand/hero-back.svg" alt="" aria-hidden="true" width="1440" height="720">
     <img class="bg front" src="/brand/hero-front.svg" alt="" aria-hidden="true" width="1440" height="200">
     <div class="wrap">
       <div class="hero-copy">
+        <div class="tod-row">
+          <span class="greet" id="greet">صباح الخير</span>
+          <div class="tod" role="group" aria-label="اختر وقت اليوم لترى الواجهة تتغيّر">
+            <button type="button" data-tod="dawn" aria-pressed="false">فجر</button>
+            <button type="button" data-tod="morning" aria-pressed="true">صباح</button>
+            <button type="button" data-tod="noon" aria-pressed="false">ظهر</button>
+            <button type="button" data-tod="afternoon" aria-pressed="false">عصر</button>
+            <button type="button" data-tod="sunset" aria-pressed="false">غروب</button>
+            <button type="button" data-tod="night" aria-pressed="false">ليل</button>
+          </div>
+        </div>
         <span class="eyebrow"><i></i>خدمات رقمية بالعربية، من السعودية ولبنان</span>
-        <h1><em>حضورٌ رقمي</em> يليق بنشاطك،<br>وكلامٌ يفهمه عميلك.</h1>
+        <h1 id="h1"><em>حضورٌ رقمي</em> يليق بنشاطك،<br>وكلامٌ يفهمه عميلك.</h1>
         <p>في ألهِم نجمع في فريق واحد التسويق الرقمي، وكتابة المحتوى، وفيديوهات الموشن جرافيك، وتصميم المواقع، وإدارة مواقع التواصل الاجتماعي، ومعها وكيل ذكاء اصطناعي يردّ على عملائك. هدفنا أن نوصل فكرتك إلى الناس بوضوح وصدق.</p>
         <div class="cta-row">
           <a href="#contact" class="btn btn-p"><span>تواصل معنا</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -317,175 +356,10 @@
           <span class="sv-no" aria-hidden="true">06</span>
           <h3>وكيل ذكاء اصطناعي</h3>
           <p>وكيل بالعربية على تيليجرام وواتساب يردّ على عملائك نصًّا وصوتًا، ويلتقط بياناتهم ويُبلغك بهم.</p>
-          <div class="sv-act"><a class="svc-go" href="#agent"><span>شاهد الوكيل</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="svc-vid" href="/site/motion/agent.mp4">شاهد الشرح كفيديو</a></div>
+          <div class="sv-act"><a class="svc-go" href="https://wa.me/966533082575?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%85%D9%86%20%D8%A3%D9%84%D9%87%D9%90%D9%85.%20%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%3A%20" target="_blank" rel="noopener"><span>اطلب هذه الخدمة</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="svc-vid" href="/site/motion/agent.mp4">شاهد الشرح كفيديو</a></div>
         </div>
       </li>
       </ol>
-    </div>
-  </section>
-
-  <section class="sec agent-sec dark tri-top" id="agent" aria-labelledby="agent-h">
-    <div class="wrap">
-      <div class="agent-grid">
-        <div class="agent-copy">
-          <div class="k">خدمة من خدماتنا</div>
-          <h2 id="agent-h">وكيل ذكاء اصطناعي يستقبل عملاءك</h2>
-          <p>يردّ على عملائك على تيليجرام وواتساب على مدار الساعة، ويفهم الرسائل المكتوبة والملاحظات الصوتية، ويلتقط بياناتهم ثم يُبلغك فورًا. لمحامين وعقاريين ومحاسبين وعيادات وكل من يقدّم خدمة.</p>
-          <ul class="chips" aria-label="ما يميّز الوكيل">
-            <li>يفهم الصوت والنص</li>
-            <li>يردّ من معلومات منشأتك فقط</li>
-            <li>يحوّل الحالات الحسّاسة إليك</li>
-            <li>يعمل على تيليجرام وواتساب</li>
-          </ul>
-          <div class="cta-row">
-            <a href="https://t.me/AlmasriAIbot" class="btn btn-p" target="_blank" rel="noopener"><span>جرّب الوكيل على تيليجرام</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-        <div class="vid-main" id="video">
-          <figure class="vid-frame">
-        <video controls preload="none" playsinline width="1280" height="720" poster="/site/alhim-agent-poster.webp">
-          <source src="/site/alhim-agent.mp4" type="video/mp4">
-          متصفحك لا يشغّل الفيديو. <a href="/site/alhim-agent.mp4">حمّل العرض من هنا</a>.
-        </video>
-        <figcaption>عرض «الوكيل الاصطناعي لأصحاب الأعمال»، مدّته نحو دقيقة.</figcaption>
-      </figure>
-        <details class="vid-text">
-          <summary>ما يظهر في الفيديو</summary>
-          <ul>
-            <li>«كم عميل ضاع منك؟» رسائل متراكمة، أسئلة تتكرّر، ومتابعات تُنسى، وأنت مشغول بغير شغلك الأهم.</li>
-            <li>«الوكيل الاصطناعي من ألهِم»: موظف رقمي يشتغل مكانك وينجز.</li>
-            <li>للمحامي: الموكّلون يجدون من يستقبلهم، وتتفرّغ أنت لقضاياك. ملف للموكّل وتذكير بجلسة الغد.</li>
-            <li>للوسيط العقاري: كل عميل يُتابَع فورًا، ويصلك الطلب مرتّبًا بالميزانية والحي والغرف.</li>
-            <li>لمقدّم الخدمة: مواعيد منظّمة وتذكير للعميل وتقييم بعد الخدمة.</li>
-            <li>«لا ينام. لا ينسى.» ألهِم: وقتك لعملك.</li>
-          </ul>
-        </details>
-        </div>
-      </div>
-
-      <div class="agent-does">
-        <div class="sh two">
-          <div><h3 class="h-mid">الرسائل عليه، والقرار عليك</h3></div>
-          <p>يردّ الوكيل في الحال ويرتّب الطلب، وأنت تتولّى ما يحتاج إلى إنسان. وما لا يفعله مذكور بصراحة أيضًا.</p>
-        </div>
-      <ol class="does">
-        <li><h3>يجيب بمعلوماتك أنت</h3><p>تعطيه خدماتك وأسعارك وساعات دوامك وأسئلة عملائك الشائعة، فيجيب منها فقط. لا يخترع سعرًا ولا وعدًا، وإن لم يعرف اعتذر وحوّل السؤال إليك.</p></li>
-        <li><h3>يفهم الرسائل الصوتية</h3><p>يرسل العميل ملاحظة صوتية بلهجته، فيحوّلها الوكيل إلى نص ويجيب عنها. وإن لم يتضح الصوت طلب إعادته بدل أن يخمّن.</p></li>
-        <li><h3>يلتقط بيانات العميل</h3><p>الاسم والجوال ونوع الطلب وملخصًا قصيرًا، بسؤال أو سؤالين في كل رسالة وبلا استجواب.</p></li>
-        <li><h3>يُبلغك فورًا</h3><p>يصلك طلب العميل مرتّبًا على تيليجرام وبريدك، ويُحفظ في جدول، فلا يضيع طلب في زحمة الرسائل.</p></li>
-        <li><h3>يرتّب الموعد</h3><p>يسجّل الوقت المفضّل للاستشارة أو المعاينة أو الاجتماع، ويؤكّده فريقك.</p></li>
-        <li><h3>يحوّل الحالات الحسّاسة</h3><p>كلمة مثل «جلسة غدًا» أو «مهلة» أو حالة طارئة تُنبّهك بأولوية عالية ليتولّاها إنسان.</p></li>
-      </ol>
-        <p class="need"><b>بصراحة:</b> الوكيل يعرّف نفسه للعميل بأنه مساعد آلي، ويستطيع العميل طلب موظف في أي وقت، وإن لم يجد الجواب اعتذر وحوّل السؤال إليك. ويردّ على الرسائل المكتوبة والصوتية في المحادثات فقط، ولا يستقبل المكالمات الفائتة؛ التقاط المكالمات يحتاج خط اتصالات وليس جزءًا من الخدمة اليوم.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec plat tri-top" id="who" aria-labelledby="who-h">
-    <div class="wrap">
-      <div class="sh two">
-        <div><div class="k">أمثلة من الوكيل</div><h2 id="who-h">لكل مقدّم خدمة يراسله عملاؤه ليُنجزوا أمرًا</h2></div>
-        <p>اختر مجالك لترى ما يفعله الوكيل فيه. والأمثلة توضيحية، والوكيل الحقيقي يجيب من معلومات منشأتك أنت.</p>
-      </div>
-
-      <div class="mods rv">
-        <div class="tabs" role="tablist" aria-label="المجالات">
-          <button class="tab" role="tab" id="tab-law" aria-controls="panel-law" aria-selected="true" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-2.500 6a3 3 0 0 0 5 0zM19 8l-2.500 6a3 3 0 0 0 5 0z"/></svg>المحامون</button>
-          <button class="tab" role="tab" id="tab-realestate" aria-controls="panel-realestate" aria-selected="false" type="button" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg>العقاريون</button>
-          <button class="tab" role="tab" id="tab-more" aria-controls="panel-more" aria-selected="false" type="button" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg>محاسبون وعيادات وغيرهم</button>
-        </div>
-
-        <div class="panel" role="tabpanel" id="panel-law" aria-labelledby="tab-law">
-          <div>
-            <h3>وكيل لمكتب المحاماة: يحضّر المسودة ولا يرسلها إلا بموافقتك</h3>
-            <p class="lead">يستقبل استفسار العميل ويبحث في الأنظمة التي رفعها مكتبك، ثم تصلك مسودة الردّ لتراجعها.</p>
-            <ul class="ticks">
-              <li>يبحث في مكتبة الأنظمة التي يضيفها مكتبك، ويُجهّز مسودة استشارة تصلك على تيليجرام بزرّي «اعتماد» و«رفض».</li>
-              <li>لا يصل العميل أي ردّ استشاري قبل أن تراجعه أنت وتعتمده؛ وإن رفضتَه يصله اعتذار محايد ويتواصل معه المكتب.</li>
-              <li>يتابع قضايا مكتبك وجلساته بالمحادثة معه، ويصلك كل صباح ملخّص بجلسات اليوم والغد والأسبوع.</li>
-              <li>يسأل عن الطرف المقابل ليتحقّق مكتبك من تعارض المصالح، ويفهم موكّلك حين يشرح موضوعه بصوته.</li>
-            </ul>
-            <p class="need"><b>بصراحة:</b> المسودة اقتراح يعتمد على نصوص مكتبتك وليست رأيًا نهائيًا، ولا يتوقّع نتيجة قضية، ولا يستلم مستندات سرّية في المحادثة. تُضاف نصوص الأنظمة حاليًا نصًّا من صاحب المكتب، ورفع ملفات PDF مباشرة قيد التطوير.</p>
-          </div>
-          <div class="chat" aria-label="مثال توضيحي لمحادثة مع مكتب محاماة">
-            <div class="chat-head"><span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L44 16H4z"/><rect x="4" y="20" width="40" height="24" rx="2" opacity=".6"/></svg></span><div>مكتب الرؤية للمحاماة<small>مساعد آلي — يمكنك طلب محامٍ في أي وقت</small></div></div>
-            <div class="msg v voice" data-step><span class="who">عميل · ملاحظة صوتية</span><span class="vrow"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dur">0:14</span></span><span class="tx"><b>التفريغ:</b> السلام عليكم، فُصلت من عملي بدون إنذار وأبغى أعرف هل أقدر أرفع قضية؟</span></div>
-            <div class="msg a" data-step><span class="who">المساعد الآلي</span>وعليكم السلام. سأعرض استفسارك على المحامي ليراجعه، ولن يصلك ردّ استشاري قبل اعتماده. ما اسمك وجوالك، ومن الطرف المقابل (جهة العمل)؟</div>
-            <div class="msg v" data-step><span class="who">عميل</span>خالد، 0551234567، شركة الأفق للمقاولات. وما عندي جلسة قريبة.</div>
-            <div class="msg a" data-step><span class="who">المساعد الآلي</span>شكرًا خالد. حضّرتُ مسودة وأرسلتُها للمحامي، وستصلك إجابة المكتب فور اعتمادها.</div>
-            <p class="chat-note">مثال توضيحي لمحادثة، وليس ردّ نموذج حيّ.</p>
-            <div class="chat-foot"><button class="pill" type="button" data-replay>أعد المثال</button></div>
-          </div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="panel-realestate" aria-labelledby="tab-realestate">
-          <div>
-            <h3>وكيل لمكتب عقاري: يعرض ما لديك ويحدّد المعاينة</h3>
-            <p class="lead">يفهم ماذا يريد العميل، ثم يعرض عليه ما سجّله مكتبك بأسعاره.</p>
-            <ul class="ticks">
-              <li>يسأل عن الغرض (بيع أو إيجار) والمدينة والحي والميزانية وعدد الغرف، ويفهم العميل حين يشرح طلبه بصوته.</li>
-              <li>يعرض العقارات التي سجّلها مكتبك بأسعارها ومساحاتها، مع رابط مجلد صورها على Google Drive الذي تضيفه أنت.</li>
-              <li>يسجّل طلب المعاينة بالاسم والجوال والوقت المناسب، ويُبلغك لتؤكّد الموعد.</li>
-              <li>لا يؤكّد توفّر عقار أو سعره إلا إن كان مسجّلًا لدى مكتبك.</li>
-            </ul>
-            <p class="need"><b>بصراحة:</b> إرسال الصور نفسها داخل المحادثة من Drive قيد التطوير، ويُرسل حاليًا رابط المجلد. ولا يعد بعوائد استثمارية ولا بارتفاع أسعار، ولا يقدّم رأيًا تمويليًا أو قانونيًا، ولا يتفاوض على السعر نيابةً عنك.</p>
-          </div>
-          <div class="chat" aria-label="مثال توضيحي لمحادثة مع مكتب عقاري">
-            <div class="chat-head"><span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L44 16H4z"/><rect x="4" y="20" width="40" height="24" rx="2" opacity=".6"/></svg></span><div>مكتب الواحة العقاري<small>مساعد آلي — يمكنك طلب الوسيط في أي وقت</small></div></div>
-            <div class="msg v voice" data-step><span class="who">عميلة · ملاحظة صوتية</span><span class="vrow"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="dur">0:11</span></span><span class="tx"><b>التفريغ:</b> أبغى شقة للإيجار في الهفوف، ثلاث غرف، وميزانيتي في حدود ثلاثين ألف بالسنة.</span></div>
-            <div class="msg a" data-step><span class="who">المساعد الآلي</span>أهلًا بك. فهمتُ طلبك: شقة إيجار في الهفوف، 3 غرف، حتى 30 ألفًا سنويًا. وجدتُ لدينا خيارين مسجّلين بأسعارهما، وهذا رابط صورهما. أيّهما تودّين معاينته؟</div>
-            <div class="msg v" data-step><span class="who">عميلة</span>الأول. أنا منيرة 0561234567، ويناسبني مساء الخميس.</div>
-            <div class="msg a" data-step><span class="who">المساعد الآلي</span>شكرًا منيرة. سجّلتُ طلب المعاينة وأبلغتُ المكتب. الموعد ليس نهائيًا قبل أن يؤكّده المكتب لك.</div>
-            <p class="chat-note">مثال توضيحي لمحادثة، وليس ردّ نموذج حيّ.</p>
-            <div class="chat-foot"><button class="pill" type="button" data-replay>أعد المثال</button></div>
-          </div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="panel-more" aria-labelledby="tab-more">
-          <div>
-            <h3>محاسبون وعيادات ومكاتب خدمية: نفس الوكيل بقواعد مهنتك</h3>
-            <p class="lead">تُضبط عليه قواعد كل مهنة قبل أن يلتقي بأول عميل.</p>
-            <ul class="ticks">
-              <li><b>المحاسبة:</b> يسأل عن نوع المنشأة والخدمة المطلوبة ويرتّب اجتماعًا مع المحاسب، وينبّهك إن ذكر العميل موعدًا نهائيًا قريبًا أو إشعارًا رسميًا.</li>
-              <li><b>العيادات:</b> يرتّب طلبات المواعيد ويجيب عن الأسعار وساعات الدوام، ويوجّه الحالات الطارئة إلى الإسعاف فورًا.</li>
-              <li><b>أي مقدّم خدمة:</b> يلتزم بخدماتك الواردة في معلوماتك فقط، ويعتذر بلطف عمّا خرج عنها.</li>
-            </ul>
-            <p class="need"><b>بصراحة:</b> لا تشخيص طبيًّا، ولا استشارة ضريبية ملزمة، ولا وعودًا بنتائج. هذه قواعد تُبنى فيه من البداية.</p>
-          </div>
-          <div class="chat" aria-label="مثال توضيحي لمحادثة مع مكتب محاسبة">
-            <div class="chat-head"><span class="dot"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4L44 16H4z"/><rect x="4" y="20" width="40" height="24" rx="2" opacity=".6"/></svg></span><div>مكتب الخبرة للمحاسبة<small>مساعد آلي — يمكنك طلب المحاسب في أي وقت</small></div></div>
-            <div class="msg v" data-step><span class="who">عميل</span>عندي مؤسسة صغيرة وأحتاج مساعدة في ضريبة القيمة المضافة. كم تكلفة الخدمة؟</div>
-            <div class="msg a" data-step><span class="who">المساعد الآلي</span>أهلًا بك. السعر يعتمد على حجم النشاط، ولا أستطيع تقديم استشارة ضريبية ملزمة. أرتّب لك اجتماعًا قصيرًا مع المحاسب؟ ما اسمك وجوالك؟</div>
-            <div class="msg v" data-step><span class="who">عميل</span>ماجد، 0541234567</div>
-            <div class="msg a" data-step><span class="who">المساعد الآلي</span>شكرًا ماجد. سجّلت طلب الاجتماع وسيؤكّد لك المحاسب الموعد.</div>
-            <p class="chat-note">مثال توضيحي لمحادثة، وليس ردّ نموذج حيّ.</p>
-            <div class="chat-foot"><button class="pill" type="button" data-replay>أعد المثال</button></div>
-          </div>
-        </div>
-      </div>
-
-      <details class="more-shots">
-        <summary>شاهد محادثات من تجربة البوت (أربع صور)</summary>
-        <p class="small">ردود من تجربة البوت على تيليجرام ببيانات تجريبية بعد آخر تحديث. أُعيد رسمها كصور من نصوص الردود، وليست لقطات شاشة للهاتف.</p>
-      <div class="shots rv">
-        <figure class="shot">
-          <img src="/brand/chats/lawyer-client.png" width="390" height="750" loading="lazy" decoding="async" alt="محادثة تجريبية مع وكيل مكتب محاماة: العميل يسأل هل يستطيع الاعتراض على حكم صدر ضده، فيسأله الوكيل عن نوع القضية وتاريخ التبليغ، ثم يخبره أن المحامي سيراجع استفساره ويصله الرد بعد اعتماده.">
-          <figcaption><b>المحامي · عند العميل:</b> يسأل الوكيل عمّا ينقصه ثم يرفع الاستفسار للمحامي، ولا يجيب العميل برأي من عنده.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="/brand/chats/realestate.png" width="390" height="831" loading="lazy" decoding="async" alt="محادثة تجريبية مع وكيل مكتب عقاري: العميلة تطلب شقة للإيجار في الأحساء بثلاث غرف وميزانية أربعين ألفًا، فيعرض الوكيل العقار المسجّل بسعره، ثم يسجّل طلب المعاينة مساء الخميس ويخبرها أن الموعد يؤكّده المكتب.">
-          <figcaption><b>العقاري:</b> يعرض ما سجّله المكتب بأسعاره، ويسجّل طلب المعاينة ويُبلغ المكتب ليؤكّد الموعد.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="/brand/chats/lawyer-approval.png" width="390" height="1059" loading="lazy" decoding="async" alt="رسالة من البوت إلى المحامي: مسودة استشارة بانتظار الاعتماد، فيها سؤال العميل ونص الرد المقترح، وتحتها زرّان: اعتماد وإرسال للعميل، ورفض.">
-          <figcaption><b>المحامي · عندك:</b> تصلك المسودة بزرّي «اعتماد» و«رفض»، ولا يصل العميل شيء قبل أن تعتمدها. مكتبة الأنظمة هنا تجريبية، فيقول الوكيل إنه لا يجد نصًّا معتمدًا ولا يخترع مادة نظامية.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="/brand/chats/digest.png" width="390" height="664" loading="lazy" decoding="async" alt="ملخص الجلسات الصباحي من البوت إلى المحامي: جلسات اليوم والغد وخلال سبعة أيام، وتنبيه بجلسة مضى تاريخها ولم تُحدَّث حالتها. الجلسات تجريبية.">
-          <figcaption><b>ملخص الصباح:</b> كل يوم 7:30 تصلك جلسات اليوم والغد والأسبوع، وتنبيه بجلسة لم تُحدَّث حالتها. الجلسات في الصورة تجريبية.</figcaption>
-        </figure>
-      </div>
-      </details>
     </div>
   </section>
 
@@ -493,10 +367,65 @@
     <div class="wrap">
       <div class="sh"><div><div class="k">كيف نعمل</div><h2 id="how-h">أربع خطوات من فكرتك إلى التسليم</h2></div></div>
       <ol class="steps">
-        <li class="step"><h3>نسمعك أولًا</h3><p>تخبرنا عن نشاطك وجمهورك وما تريد تحقيقه، ونسأل عمّا ينقصنا قبل أن نبدأ.</p></li>
-        <li class="step"><h3>نقترح ما يناسبك</h3><p>خدمة واحدة أو أكثر من خدماتنا، بقدر ما يحتاجه نشاطك لا أكثر.</p></li>
-        <li class="step"><h3>ننفّذ ونعرض عليك</h3><p>تراجع العمل قبل نشره أو تسليمه، ونعدّل معك ما يحتاج إلى تعديل.</p></li>
-        <li class="step"><h3>نسلّم ونتابع</h3><p>نسلّمك العمل بصيغته النهائية، ونبقى على تواصل معك لما بعده.</p></li>
+        <li class="step" data-mg><figure class="st-fig"><svg class="st-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  <ellipse cx="120" cy="138" rx="104" ry="7" class="fg2 dim"/>
+  <g class="pp t0 s2"><path d="M16 18h100a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10H54l-14 14V74H16A10 10 0 0 1 6 64V28a10 10 0 0 1 10-10z" class="fcr bd"/></g>
+  <rect class="gx fh2 t1" x="22" y="30" width="88" height="7" rx="3.500"/>
+  <rect class="gx fh2 t1 s6" x="22" y="44" width="64" height="7" rx="3.500"/>
+  <rect class="gx fcl t2 s4" x="22" y="58" width="44" height="7" rx="3.500"/>
+  <path class="ln sce w3 wv" d="M134 44q7 9 0 18"/>
+  <path class="ln sce w3 wv s3" d="M141 38q11 15 0 30"/>
+  <path class="ln sce w3 wv s6" d="M148 32q15 21 0 42"/>
+  <g class="rs t2">
+    <path d="M142 130v-16a22 22 0 0 1 22-22h22a22 22 0 0 1 22 22v16z" class="fce"/>
+    <circle cx="176" cy="60" r="19" class="fsa"/>
+    <path d="M158 56a19 19 0 0 1 36-8q-14 4-20 12-6-2-16-4z" class="fc7"/>
+    <circle cx="169" cy="62" r="2.200" class="fch"/>
+    <path d="M168 71q5 4 10 0" class="ln sch w2"/>
+    <circle cx="194" cy="63" r="4" class="fc3"/>
+  </g>
+  <g class="pp t3 s5"><rect x="166" y="98" width="46" height="34" rx="6" class="fcr bd"/></g>
+  <rect class="gx fh2 t4" x="173" y="107" width="32" height="5" rx="2.500"/>
+  <rect class="gx fh2 t4 s5" x="173" y="116" width="24" height="5" rx="2.500"/>
+  <rect class="gx fcl t5" x="173" y="125" width="14" height="4" rx="2"/>
+  <g class="pp t6"><circle cx="214" cy="34" r="12" class="fcl"/><path d="M209 31q0-6 5-6t5 6q0 3-5 6v3" class="ln scr w2"/><circle cx="214" cy="44" r="1.300" class="fcr"/></g>
+</svg></figure><h3>نسمعك أولًا</h3><p>تخبرنا عن نشاطك وجمهورك وما تريد تحقيقه، ونسأل عمّا ينقصنا قبل أن نبدأ.</p></li>
+        <li class="step" data-mg><figure class="st-fig"><svg class="st-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  <ellipse cx="120" cy="140" rx="104" ry="6" class="fc2 dim"/>
+  <g class="pp t0"><rect x="10" y="44" width="64" height="88" rx="11" class="fcr bd"/><circle cx="42" cy="68" r="11" class="fce"/><rect x="24" y="90" width="36" height="6" rx="3" class="fh2"/><rect x="24" y="102" width="26" height="6" rx="3" class="fh2"/><rect x="24" y="114" width="32" height="6" rx="3" class="fh2"/></g>
+  <g class="pp t1"><rect x="166" y="44" width="64" height="88" rx="11" class="fcr bd"/><circle cx="198" cy="68" r="11" class="fh3"/><rect x="180" y="90" width="36" height="6" rx="3" class="fh2"/><rect x="180" y="102" width="26" height="6" rx="3" class="fh2"/><rect x="180" y="114" width="32" height="6" rx="3" class="fh2"/></g>
+  <g class="pp t2"><rect x="86" y="24" width="68" height="108" rx="12" class="fcr bs"/><circle cx="120" cy="52" r="13" class="fcl"/><path d="M114 52h12M120 46v12" class="ln scr w3"/><rect x="100" y="76" width="40" height="7" rx="3.500" class="fh2"/><rect x="100" y="90" width="28" height="7" rx="3.500" class="fh2"/><rect x="100" y="104" width="34" height="7" rx="3.500" class="fh2"/></g>
+  <rect x="10" y="44" width="64" height="88" rx="11" class="fc1 dim fd t4"/>
+  <rect x="166" y="44" width="64" height="88" rx="11" class="fc1 dim fd t4"/>
+  <g class="pp t5"><circle cx="152" cy="26" r="13" class="fce"/><path class="ln scr w3 dr t6" pathLength="1" d="M146 26l4 4 8-9"/></g>
+  <path class="fsa tw" d="M92 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  <path class="fsa tw s6" d="M214 24l1.500 4.500 4.500 1.500-4.500 1.500-1.500 4.500-1.500-4.500-4.500-1.500 4.500-1.500z"/>
+</svg></figure><h3>نقترح ما يناسبك</h3><p>خدمة واحدة أو أكثر من خدماتنا، بقدر ما يحتاجه نشاطك لا أكثر.</p></li>
+        <li class="step" data-mg><figure class="st-fig"><svg class="st-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  <ellipse cx="108" cy="142" rx="92" ry="6" class="fs3 dim"/>
+  <g class="pp t0"><rect x="18" y="14" width="150" height="104" rx="11" class="fch"/><rect x="26" y="22" width="134" height="88" rx="5" class="fcr"/><path d="M80 118h26l5 14H75z" class="fch"/><rect x="64" y="132" width="58" height="6" rx="3" class="fh3"/></g>
+  <rect class="gx fcl t1" x="34" y="30" width="52" height="7" rx="3.500"/>
+  <rect class="gx fh2 t1 s5" x="94" y="30" width="30" height="7" rx="3.500"/>
+  <rect class="gy fce t2" x="38" y="68" width="18" height="32" rx="3"/>
+  <rect class="gy fsa t3" x="64" y="52" width="18" height="48" rx="3"/>
+  <rect class="gy fcl t4" x="90" y="60" width="18" height="40" rx="3"/>
+  <rect class="gy fg3 t5" x="116" y="44" width="18" height="56" rx="3"/>
+  <path class="ln sch w2" d="M32 101h106"/>
+  <circle cx="142" cy="46" r="9" class="fre pp t6"/>
+  <g class="sx t7"><rect x="136" y="70" width="88" height="56" rx="9" class="fcr bd"/><rect x="146" y="80" width="46" height="6" rx="3" class="fh2"/><rect x="146" y="92" width="62" height="6" rx="3" class="fh2"/><rect x="146" y="104" width="34" height="6" rx="3" class="fcl"/><circle cx="206" cy="82" r="8" class="fc2"/><path d="M203 82l2.500 2.500 4.500-5" class="ln sce w2"/></g>
+  <g class="pp t8"><circle cx="222" cy="64" r="13" class="fce"/><path class="ln scr w3 dr t9" pathLength="1" d="M216 64l4 4 8-9"/></g>
+</svg></figure><h3>ننفّذ ونعرض عليك</h3><p>تراجع العمل قبل نشره أو تسليمه، ونعدّل معك ما يحتاج إلى تعديل.</p></li>
+        <li class="step" data-mg><figure class="st-fig"><svg class="st-art" viewBox="0 0 240 150" aria-hidden="true" focusable="false">
+  <ellipse cx="124" cy="140" rx="100" ry="6" class="fr3 dim"/>
+  <g class="pp t0"><rect x="68" y="72" width="108" height="62" rx="9" class="fre"/><rect x="114" y="72" width="16" height="62" class="fcm"/></g>
+  <g class="rs t2"><g class="fl"><rect x="60" y="54" width="124" height="22" rx="7" class="fr3"/><rect x="114" y="54" width="16" height="22" class="fcm"/></g></g>
+  <g class="pp t3"><ellipse cx="108" cy="46" rx="14" ry="9" class="fsa" transform="rotate(-24 108 46)"/><ellipse cx="136" cy="46" rx="14" ry="9" class="fsa" transform="rotate(24 136 46)"/><circle cx="122" cy="50" r="6" class="fcl"/></g>
+  <g class="pp t5"><circle cx="196" cy="48" r="17" class="fce"/><path class="ln scr w4 dr t6" pathLength="1" d="M188 48l6 6 11-12"/></g>
+  <g class="fd t4"><g class="sp"><circle cx="38" cy="98" r="22" class="ln scl w3 dsh"/><path d="M38 70l9 6-9 6z" class="fcl"/></g></g>
+  <g class="pp t7"><rect x="12" y="20" width="58" height="30" rx="9" class="fcr bd"/><path d="M26 50l-4 10 14-10z" class="fcr"/><circle cx="28" cy="35" r="3.200" class="fh3 tw"/><circle cx="41" cy="35" r="3.200" class="fh3 tw s3"/><circle cx="54" cy="35" r="3.200" class="fh3 tw s6"/></g>
+  <path class="fsa tw" d="M222 100l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+  <path class="fsa tw s5" d="M92 22l1.500 4.500 4.500 1.500-4.500 1.500-1.500 4.500-1.500-4.500-4.500-1.500 4.500-1.500z"/>
+</svg></figure><h3>نسلّم ونتابع</h3><p>نسلّمك العمل بصيغته النهائية، ونبقى على تواصل معك لما بعده.</p></li>
       </ol>
       <p class="need"><b>بصراحة:</b> لا نعدك بنتائج لا نملك التحكّم بها، فنتائج التسويق تتأثر بالسوق وبجمهورك. ما نعدك به عملٌ مدروس ومراجَع، ووضوح في كل خطوة.</p>
     </div>
@@ -511,14 +440,38 @@
         <p>هدفنا مشترك: أن نوصل الفكرة إلى الناس بوضوح وصدق، وأن يكون لكل نشاط حضور رقمي يليق به.</p>
         <p>ومن دمج اسمينا وُلد «ألهِم»، ومن اختلاف ثقافتينا وُلد شعارنا: باب الطين والبيت النجدي، إلى جانب شجرة الأرز اللبنانية. وخدماتنا كلها، من التسويق إلى الوكيل الذكي، امتداد لهذا الهدف: أن نوصل فكرتك بوضوح، ويبقى القرار لك.</p>
       </div>
-      <div class="mark-card rv">
+      <div class="mark-card rv" data-mg>
+        <svg class="ab-art" viewBox="0 0 320 170" aria-hidden="true" focusable="false">
+  <path class="ln sh2 w2" d="M10 148h300"/>
+  <g>
+    <rect x="96" y="124" width="9" height="24" rx="2" class="fc7 gy t0"/>
+    <ellipse cx="100" cy="120" rx="46" ry="9" class="fg3 pp t1"/>
+    <ellipse cx="100" cy="104" rx="36" ry="8" class="fg2 pp t1 s4"/>
+    <ellipse cx="100" cy="89" rx="26" ry="7" class="fg3 pp t2"/>
+    <ellipse cx="100" cy="76" rx="16" ry="6" class="fg2 pp t2 s4"/>
+    <path d="M100 56l6 12h-12z" class="fg3 pp t3"/>
+  </g>
+  <g>
+    <rect x="210" y="96" width="76" height="52" rx="2" class="fc3 gy t0"/>
+    <rect x="222" y="72" width="52" height="26" rx="2" class="fc3 gy t1"/>
+    <path d="M222 72l5-11 5 11 5-11 5 11 5-11 5 11 5-11 5 11z" class="fsa pp t2"/>
+    <path d="M210 96l6-10 6 10 6-10 6 10 6-10 6 10 6-10 6 10 6-10 6 10 6-10 6 10z" class="fsa pp t2 s4"/>
+    <rect x="240" y="116" width="16" height="32" rx="8" class="fc7 fd t3"/>
+    <rect x="222" y="108" width="6" height="12" rx="3" class="fc7 fd t3"/><rect x="268" y="108" width="6" height="12" rx="3" class="fc7 fd t3"/>
+    <rect x="244" y="82" width="8" height="10" rx="4" class="fc7 fd t3"/>
+  </g>
+  <path class="ln ssa w2 dr t4" pathLength="1" d="M126 52Q158 12 160 36"/>
+  <path class="ln ssa w2 dr t4" pathLength="1" d="M244 52Q164 4 160 36"/>
+  <g class="pp t6"><path d="M160 20l4.500 12.500L177 37l-12.500 4.500L160 54l-4.500-12.500L143 37l12.500-4.500z" class="fsa"/></g>
+  <circle cx="160" cy="37" r="9" class="ln ssa w2 mrip t7"/>
+</svg>
         <img src="/brand/alhim-horizontal-ar-on-dark.svg" alt="شعار ألهِم" width="260" height="121">
         <p>الباب النجدي بمثلثاته المفتوحة، وشجرة الأرز في قلبه. ثقافتان في شعار واحد.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="vals-h">
+  <section class="sec alt" aria-labelledby="vals-h">
     <div class="wrap light-vals">
       <div class="sh rv"><div><div class="k">ما يميّزنا</div><h2 id="vals-h">ثلاثة أشياء لا نتنازل عنها</h2></div></div>
       <div class="vals rv">
@@ -580,7 +533,7 @@
         <a href="/#services">التسويق الرقمي</a>
         <a href="/#services">المحتوى والموشن جرافيك</a>
         <a href="/#services">المواقع والتواصل الاجتماعي</a>
-        <a href="/#agent">الوكيل الذكي</a>
+        <a href="/#services">وكيل الذكاء الاصطناعي</a>
       </nav>
       <nav aria-label="ألهِم">
         <h2>ألهِم</h2>
