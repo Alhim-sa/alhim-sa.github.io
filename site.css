@@ -234,19 +234,19 @@ html:not(.js) .tod-row { display: none; }
 
 /* ───── sections ───── */
 .sec { padding: clamp(56px, 8vw, 104px) 0; position: relative; }
-.sec.alt { background: var(--bg-4); }
+.sec.alt { background: var(--bg); }
 .k { display: inline-block; justify-self: start; color: var(--ink); font: 700 15px var(--fh); margin-bottom: 12px; padding: 0 10px 2px; transform: rotate(-1.3deg); background: linear-gradient(transparent 56%, var(--mark) 56%); }
 .sh { display: grid; gap: 14px; margin-bottom: 38px; }
 .sh h2 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 700; }
 .sh > p { color: var(--ink-2); max-width: 540px; }
 @media (min-width: 900px) { .sh.two { grid-template-columns: 1.1fr .9fr; align-items: end; } }
-.tri-top { position: relative; }
-.tri-top::before { content: ""; position: absolute; inset-inline: 0; top: -15px; height: 16px; z-index: 3; pointer-events: none; background: var(--tri, var(--bg));
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 16L14 2L28 16Z'/%3E%3C/svg%3E") repeat-x bottom/28px 16px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 16L14 2L28 16Z'/%3E%3C/svg%3E") repeat-x bottom/28px 16px; }
+.tri-top { position: relative; border-top: 1px solid var(--rule); }
+.tri-top::before { content: ""; position: absolute; left: 50%; margin-left: -14px; top: -16px; width: 28px; height: 16px; z-index: 3; pointer-events: none; background: var(--sand);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 16L14 2L28 16Z'/%3E%3C/svg%3E") no-repeat bottom/28px 16px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 16L14 2L28 16Z'/%3E%3C/svg%3E") no-repeat bottom/28px 16px; }
 
 /* ───── كيف نعمل: أربع بطاقات، لكل خطوة رسمها المتحرك ───── */
-.how { background: var(--bg-2); --tri: var(--bg-2); }
+.how { background: var(--bg); }
 .how .need { margin-top: 30px; }
 .steps { display: grid; gap: 22px; counter-reset: s; }
 @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -265,17 +265,15 @@ html:not(.js) .tod-row { display: none; }
 .need b { font-family: var(--fh); color: var(--acc); }
 
 /* ───── من ألهِم ───── */
-.about-sec { background: linear-gradient(180deg, var(--cedar-700), var(--cedar-900)); color: var(--cream); --tri: var(--cedar-700); overflow: hidden; }
-.about-sec .k { color: var(--sand); background: linear-gradient(transparent 56%, #1D1A1859 56%); }
-.about-sec::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 18px; background: var(--cedar-700); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 16L14 2L28 16Z'/%3E%3C/svg%3E") repeat-x bottom/28px 16px; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 16L14 2L28 16Z'/%3E%3C/svg%3E") repeat-x bottom/28px 16px; opacity: .6; }
+.about-sec { background: var(--bg); }
 .story { max-width: 760px; display: grid; gap: 14px; }
 .story h2 { font-size: clamp(28px, 4vw, 42px); }
 .two-col { display: grid; gap: 30px; align-items: center; }
 @media (min-width: 900px) { .two-col { grid-template-columns: 1.1fr .9fr; } }
-.mark-card { background: var(--cream); border-radius: 28px; padding: 22px 22px 30px; display: grid; place-items: center; gap: 14px; text-align: center; color: var(--charcoal); border-top: 5px solid var(--sand); box-shadow: 0 14px 0 -6px #10261D66; }
+.mark-card { background: var(--surface); border: 1.5px solid var(--edge); border-radius: 28px; padding: 22px 22px 30px; display: grid; place-items: center; gap: 14px; text-align: center; color: var(--ink); border-top: 5px solid var(--sand); box-shadow: 5px 7px 0 var(--shade); }
 .mark-card .ab-art { width: 100%; height: auto; border-radius: 18px; background: var(--cedar-900); }
 .mark-card img { width: min(100%, 220px); height: auto; }
-.mark-card p { color: var(--muted); font-size: 15.5px; }
+.mark-card p { color: var(--ink-2); font-size: 15.5px; }
 
 /* ───── قيم وفريق ───── */
 .vals { display: grid; gap: 14px; margin-top: 14px; }
@@ -293,8 +291,8 @@ html:not(.js) .tod-row { display: none; }
 .founder p { color: var(--ink-2); margin-top: 8px; font-size: 16px; }
 
 /* ───── contact ───── */
-.contact-sec { background: var(--charcoal); padding: clamp(44px, 6vw, 80px) 0; }
-.cbox { display: grid; gap: 26px; background: var(--charcoal-700); border-top: 5px solid var(--red); color: var(--cream); border-radius: 30px; padding: clamp(24px, 4vw, 48px); }
+.contact-sec { background: var(--bg); padding: clamp(56px, 8vw, 104px) 0; }
+.cbox { display: grid; gap: 26px; background: var(--cedar-900); border-top: 5px solid var(--sand); color: var(--cream); border-radius: 30px; padding: clamp(24px, 4vw, 48px); }
 @media (min-width: 940px) { .cbox { grid-template-columns: .9fr 1.1fr; align-items: start; } }
 .cside { display: flex; flex-direction: column; gap: 18px; }
 .cside h2 { font-size: clamp(28px, 3.6vw, 40px); }
@@ -353,15 +351,15 @@ tr:last-child td { border-bottom: 0; }
 .nf p { color: var(--ink-2); margin-bottom: 22px; }
 
 /* ───── footer ───── */
-.site-ftr { background: var(--charcoal-900); color: #F7F1E6d9; padding: 48px 0 28px; font-size: 15.5px; border-top: 1px solid #D9B37A26; }
+.site-ftr { background: var(--bg); color: var(--ink-2); padding: 48px 0 28px; font-size: 15.5px; border-top: 1px solid var(--rule); }
 .foot-top { display: grid; gap: 30px; }
 @media (min-width: 860px) { .foot-top { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
-.foot-brand .tagline { color: var(--sand); font: 700 18px var(--fh); margin: 10px 0 6px; }
-.site-ftr h2 { font: 700 16px var(--fh); color: var(--cream); margin-bottom: 10px; }
+.foot-brand .tagline { color: var(--acc); font: 700 18px var(--fh); margin: 10px 0 6px; }
+.site-ftr h2 { font: 700 16px var(--fh); color: var(--ink); margin-bottom: 10px; }
 .site-ftr nav { display: grid; gap: 4px; align-content: start; }
 .site-ftr nav a { display: flex; align-items: center; padding: 6px 0; min-height: 44px; }
-.site-ftr nav a:hover { color: var(--sand); }
-.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 30px; padding-top: 20px; border-top: 1px solid #F7F1E61f; }
+.site-ftr nav a:hover { color: var(--acc); }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--rule); }
 
 /* ───── toast and reduced motion ───── */
 .toast { position: fixed; inset-inline: 16px; bottom: 18px; margin-inline: auto; width: fit-content; max-width: min(92vw, 480px); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 14px; z-index: 40; box-shadow: 0 14px 30px #1D1A1840; }
@@ -370,7 +368,8 @@ tr:last-child td { border-bottom: 0; }
 }
 
 /* ───── services: one card per service, each with its own motion graphic (the AI agent is the sixth of six) ───── */
-.svc-sec { background: var(--bg); --tri: var(--bg); }
+.svc-sec { background: var(--bg); border-top: 0; }
+.svc-sec::before { display: none; }
 .svc { display: grid; gap: clamp(20px, 3vw, 34px); }
 .sv { display: grid; gap: 18px; padding: 14px; background: var(--surface); border: 2px solid var(--bc, var(--edge)); border-radius: 30px; box-shadow: 8px 10px 0 var(--sh, var(--shade)); }
 .sv.i1 { --bc: var(--cedar-200); --sh: #1F4D3A33; } .sv.i2 { --bc: var(--clay-200); --sh: #B5653A33; } .sv.i3 { --bc: var(--charcoal-200); --sh: #3A353033; }
