@@ -321,7 +321,7 @@ html:not(.js) .tod-row { display: none; }
 .toc { background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; padding: 18px 20px; }
 @media (min-width: 960px) { .toc { position: sticky; top: 96px; } }
 .toc h2 { font-size: 17px; margin-bottom: 8px; }
-.toc a { display: block; padding: 6px 0; font-size: 15px; color: var(--ink-2); }
+.toc a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; font-size: 15px; color: var(--ink-2); }
 .toc a:hover { color: var(--acc); }
 .prose { max-width: 780px; }
 .prose h2 { font-size: clamp(22px, 2.8vw, 28px); margin: 40px 0 10px; padding-top: 6px; }
@@ -336,6 +336,8 @@ html:not(.js) .tod-row { display: none; }
 .summary { background: var(--surface); border: 1px solid var(--rule); border-inline-start: 5px solid var(--n2); border-radius: 18px; padding: 18px 22px; margin-bottom: 30px; }
 .summary h2 { font-size: 20px; margin: 0 0 8px; }
 .meta-line { color: var(--ink-2); font-size: 15px; margin-bottom: 22px; }
+/* روابط داخل الجمل: مساحة لمس أكبر بلا تغيير في الشكل */
+main p a:not(.btn) { display: inline-block; padding-block: 12px; margin-block: -12px; }
 .tbl-wrap { overflow-x: auto; margin-block: 14px; border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); }
 table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15.5px; }
 th, td { text-align: start; padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--rule); }
