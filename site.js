@@ -166,43 +166,21 @@
     }
   }
 
-  // ───── البطاقات: الخدمات تتجمّع في أعلى الصفحة وتتراكم فوق بعضها أثناء النزول، وخطوات العمل تبدأ كرزمة واحدة ثم تخرج واحدة تلو الأخرى. بلا JavaScript أو مع تقليل الحركة تبقى البطاقات في مكانها ─────
+  // ───── البطاقات: بطاقات الخدمات وبطاقات «كيف نعمل» تتجمّع في أعلى الصفحة وتتراكم فوق بعضها أثناء النزول. بلا JavaScript أو مع تقليل الحركة تبقى في مكانها ─────
   if (!reduce) {
     const hdr = $('.site-hdr');
-    const svc = $('.svc');
-    if (svc) {
-      const cards = [...svc.children];
+    [$('.svc'), $('.steps')].filter(Boolean).forEach((list) => {
+      const cards = [...list.children];
       cards.forEach((c, i) => c.style.setProperty('--pi', String(i)));
       const decide = () => {
-        const base = (hdr ? hdr.offsetHeight : 90) + 12 + cards.length * 12;
-        svc.style.setProperty('--pile-top', (hdr ? hdr.offsetHeight : 90) + 12 + 'px');
-        svc.classList.toggle('pile', cards.every((c) => c.offsetHeight <= innerHeight - base - 24));
+        const h = hdr ? hdr.offsetHeight : 90;
+        list.style.setProperty('--pile-top', h + 12 + 'px');
+        list.classList.add('pile');
+        if (!cards.every((c) => c.offsetHeight <= innerHeight - h - 12 - cards.length * 12 - 24)) list.classList.remove('pile');
       };
       decide();
       addEventListener('resize', decide);
-    }
-    const deck = $('.steps');
-    if (deck && 'IntersectionObserver' in window) {
-      const cards = [...deck.children];
-      const layout = () => {
-        deck.classList.remove('deal');
-        const f = cards[0].getBoundingClientRect();
-        cards.forEach((c, i) => {
-          const r = c.getBoundingClientRect();
-          c.style.setProperty('--dx', f.left - r.left + 'px');
-          c.style.setProperty('--dy', f.top - r.top + 'px');
-          c.style.setProperty('--rot', (i === 0 ? 0 : (i % 2 ? 4 : -4)) + 'deg');
-          c.style.setProperty('--dd', i * 0.16 + 's');
-          c.style.setProperty('--z', String(cards.length - i));
-        });
-        deck.classList.add('deal');
-      };
-      layout();
-      let timer = 0;
-      addEventListener('resize', () => { if (deck.classList.contains('out')) return; clearTimeout(timer); timer = setTimeout(layout, 150); });
-      const dio = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { deck.classList.add('out'); dio.disconnect(); } }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
-      dio.observe(deck);
-    }
+    });
   }
 
   // ───── الموشن جرافيك: كل مشهد يبدأ حين يظهر، ويُعاد في حلقة هادئة، ويتوقف حين يغيب. بلا JavaScript أو مع تقليل الحركة يبقى المشهد مرسومًا كاملًا ─────

@@ -499,8 +499,12 @@ main::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-eve
   :root[data-theme=dark] main::after { opacity: .35; }
 }
 
-/* ───── تراكم البطاقات: الخدمات تثبت في أعلى الصفحة فوق بعضها، وخطوات العمل تخرج من رزمة واحدة ───── */
-.svc.pile > .sv { position: sticky; top: calc(var(--pile-top, 100px) + var(--pi, 0) * 12px); align-self: start; }
-.steps.deal .step { z-index: var(--z, 1); transition: transform .75s cubic-bezier(.2, .8, .2, 1) var(--dd, 0s), box-shadow .75s var(--dd, 0s); }
-.steps.deal:not(.out) .step { transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg)) scale(.94); box-shadow: 0 0 0 var(--shade); }
-.steps.deal:not(.out) .step:first-child { transform: none; }
+/* ───── تراكم البطاقات: بطاقات الخدمات وبطاقات «كيف نعمل» تثبت في أعلى الصفحة فوق بعضها أثناء النزول (site.js يضيف pile حين تتسع الشاشة لها) ───── */
+.svc.pile > .sv, .steps.pile > .step { position: sticky; top: calc(var(--pile-top, 100px) + var(--pi, 0) * 12px); align-self: start; }
+.steps.pile { grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 34px); }
+@media (min-width: 760px) {
+  .steps.pile .step { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 28px; align-content: center; padding: 14px 14px 22px; }
+  .steps.pile .st-fig { grid-column: 1; grid-row: 1 / span 2; }
+  .steps.pile .step h3 { grid-column: 2; align-self: end; margin-top: 0; }
+  .steps.pile .step p { grid-column: 2; align-self: start; }
+}
