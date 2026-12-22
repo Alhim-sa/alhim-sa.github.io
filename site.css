@@ -161,7 +161,7 @@ html:not(.js) .orb { pointer-events: none; }
 .stars { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
 :root[data-tod=night] .hero .stars { opacity: 1; }
 /* سماء أقرب للواقع: وهج الشمس والأشعة والضباب عند الأفق وظلال الغيم، وظلال البيوت على الأرض */
-.hero { --cloud-hi: var(--cream-50); --cloud-lo: var(--charcoal-100); --cloud-sh: #3A353022; --haze: #F7F1E6cc; --sh-skew: -14deg; --sh-len: .5; --sh-o: .22; --pool-o: 0; --sk-h: clamp(150px, 19vw, 280px); }
+.hero { --cloud-hi: var(--cream-50); --cloud-lo: var(--charcoal-100); --cloud-sh: #3A353022; --haze: #F7F1E6cc; --sh-skew: -14deg; --sh-len: .5; --sh-o: .22; --pool-o: 0; --sk-h: clamp(181px, 23vw, 339px); }
 :root[data-tod=dawn] .hero { --cloud-lo: var(--clay-200); --haze: #CB9375aa; --sh-skew: -24deg; --sh-len: .7; --sh-o: .22; --pool-o: .3; }
 :root[data-tod=noon] .hero { --haze: #F9F4EBcc; --sh-skew: 0deg; --sh-len: .16; --sh-o: .26; }
 :root[data-tod=afternoon] .hero { --cloud-lo: var(--sand-300); --haze: #F0E1CAcc; --sh-skew: 14deg; --sh-len: .5; --sh-o: .22; --pool-o: .12; }
@@ -188,7 +188,7 @@ html:not(.js) .orb { pointer-events: none; }
 .ss2 { animation-delay: 5.5s; animation-duration: 15s; }
 .ground { position: relative; z-index: 1; height: clamp(46px, 7vw, 92px); overflow: hidden; background: var(--sk-b); background: linear-gradient(180deg, var(--sk-d) 0, var(--sk-d) 5px, color-mix(in srgb, var(--sk-b) 55%, var(--bg)) 5px, color-mix(in srgb, var(--sk-b) 18%, var(--bg)) 100%); pointer-events: none; }
 .ground .skyline { position: absolute; inset-inline: 0; top: calc(var(--sk-h) * -1); margin-top: 0; }
-.ground .refl { transform-origin: 50% 100%; transform: scaleY(calc(var(--sh-len) * -1)) skewX(var(--sh-skew)); filter: brightness(0) blur(1px); opacity: var(--sh-o); -webkit-mask-image: linear-gradient(to top, #1D1A18 0, transparent 78%); mask-image: linear-gradient(to top, #1D1A18 0, transparent 78%); transition: transform 1.4s cubic-bezier(.4, 0, .2, 1), opacity 1.2s; }
+.ground .refl { transform-origin: 50% 100%; transform: scaleY(calc(var(--sh-len) * -1)) skewX(var(--sh-skew)); filter: brightness(0) blur(4px); opacity: var(--sh-o); -webkit-mask-image: linear-gradient(to top, #1D1A18 0, transparent 78%); mask-image: linear-gradient(to top, #1D1A18 0, transparent 78%); transition: transform 1.4s cubic-bezier(.4, 0, .2, 1), opacity 1.2s; }
 .ground .pools { transform-origin: 50% 100%; transform: scaleY(-1); filter: blur(5px); opacity: var(--pool-o); transition: opacity 1.2s; }
 .sk-pool { fill: var(--sk-l); }
 .orb-tip { position: absolute; top: calc(100% + 12px); left: 0; z-index: 4; width: max-content; max-width: min(310px, 78vw); padding: 7px 14px; text-wrap: balance; border-radius: 12px 4px 12px 4px; background: var(--charcoal); color: var(--cream); border: 1.5px solid #F7F1E64d; font: 600 14px/1.5 var(--fb); text-align: start; opacity: 0; transform: translateY(-4px) scale(.96); transition: opacity .25s, transform .25s; pointer-events: none; filter: none; }
@@ -214,8 +214,9 @@ html:not(.js) .tod-row { display: none; }
 .hero h1 em { font-style: normal; color: var(--em); padding-bottom: .22em; background: url('/brand/stroke.svg') no-repeat 0 100% / 100% .3em; transition: color 1.2s; }
 .hero-copy > p { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink); max-width: 600px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; }
-.chips li { display: inline-flex; align-items: center; gap: 8px; background: var(--chip-bg); border: 1.5px solid var(--chip-bd); border-radius: 9px 3px 9px 3px; box-shadow: 2px 3px 0 #1D1A181f; padding: 4px 14px; font-size: 15px; color: var(--chip-ink); }
+.chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+@media (min-width: 640px) { .chips { grid-template-columns: repeat(3, max-content); justify-content: start; gap: 10px 12px; } }
+.chips li { display: inline-flex; align-items: center; gap: 8px; background: var(--chip-bg); border: 1.5px solid var(--chip-bd); border-radius: 9px 3px 9px 3px; box-shadow: 2px 3px 0 #1D1A181f; padding: 4px 12px; font-size: 14px; color: var(--chip-ink); }
 .chips li::before { content: ""; width: 0; height: 0; border-inline: 5px solid transparent; border-bottom: 8px solid var(--n2); }
 .chips li:nth-child(odd) { transform: rotate(-1.6deg); } .chips li:nth-child(even) { transform: rotate(1.2deg); } .chips li:nth-child(3) { transform: rotate(-.5deg); }
 @media (min-width: 900px) {
