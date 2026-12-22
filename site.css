@@ -498,3 +498,9 @@ main::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-eve
   @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) main::after { opacity: .35; } }
   :root[data-theme=dark] main::after { opacity: .35; }
 }
+
+/* ───── تراكم البطاقات: الخدمات تثبت في أعلى الصفحة فوق بعضها، وخطوات العمل تخرج من رزمة واحدة ───── */
+.svc.pile > .sv { position: sticky; top: calc(var(--pile-top, 100px) + var(--pi, 0) * 12px); align-self: start; }
+.steps.deal .step { z-index: var(--z, 1); transition: transform .75s cubic-bezier(.2, .8, .2, 1) var(--dd, 0s), box-shadow .75s var(--dd, 0s); }
+.steps.deal:not(.out) .step { transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot, 0deg)) scale(.94); box-shadow: 0 0 0 var(--shade); }
+.steps.deal:not(.out) .step:first-child { transform: none; }
