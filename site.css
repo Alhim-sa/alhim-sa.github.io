@@ -282,13 +282,6 @@ html:not(.js) .tod-row { display: none; }
 .vals > div:nth-child(2) { border-top-color: var(--n2); } .vals > div:nth-child(3) { border-top-color: var(--deco); }
 .vals b { display: block; font: 700 20px var(--fh); margin-bottom: 4px; }
 .vals span { color: var(--ink-2); font-size: 16px; }
-.founders { display: grid; gap: 16px; margin-top: 14px; }
-@media (min-width: 700px) { .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.founder { background: var(--surface); border: 1.5px solid var(--edge); border-radius: 22px 6px 22px 6px; padding: 24px; display: grid; gap: 4px; box-shadow: 3px 4px 0 var(--shade); }
-.founder:nth-child(odd) { transform: rotate(-.5deg); } .founder:nth-child(even) { transform: rotate(.5deg); }
-.founder h3 { font-size: 22px; }
-.founder .en { color: var(--ink-2); font-size: 14.5px; direction: ltr; text-align: start; unicode-bidi: isolate; }
-.founder p { color: var(--ink-2); margin-top: 8px; font-size: 16px; }
 
 /* ───── contact ───── */
 .contact-sec { background: var(--bg); padding: clamp(56px, 8vw, 104px) 0; }
