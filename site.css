@@ -234,7 +234,7 @@ html:not(.js) .tod-row { display: none; }
 
 /* ───── sections ───── */
 .sec { padding: clamp(56px, 8vw, 104px) 0; position: relative; }
-.sec.alt { background: var(--bg-2); }
+.sec.alt { background: var(--bg-3); }
 .k { display: inline-block; justify-self: start; color: var(--ink); font: 700 15px var(--fh); margin-bottom: 12px; padding: 0 10px 2px; transform: rotate(-1.3deg); background: linear-gradient(transparent 56%, var(--mark) 56%); }
 .sh { display: grid; gap: 14px; margin-bottom: 38px; }
 .sh h2 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 700; }
@@ -246,7 +246,7 @@ html:not(.js) .tod-row { display: none; }
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M0 16L14 2L28 16Z'/%3E%3C/svg%3E") repeat-x bottom/28px 16px; }
 
 /* ───── كيف نعمل: أربع بطاقات، لكل خطوة رسمها المتحرك ───── */
-.how { background: var(--bg-3); --tri: var(--bg-3); }
+.how { background: var(--bg-2); --tri: var(--bg-2); }
 .how .need { margin-top: 30px; }
 .steps { display: grid; gap: 22px; counter-reset: s; }
 @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -370,7 +370,7 @@ tr:last-child td { border-bottom: 0; }
 }
 
 /* ───── services: one card per service, each with its own motion graphic (the AI agent is the sixth of six) ───── */
-.svc-sec { background: var(--bg-2); --tri: var(--bg-2); }
+.svc-sec { background: var(--bg); --tri: var(--bg); }
 .svc { display: grid; gap: clamp(20px, 3vw, 34px); }
 .sv { display: grid; gap: 18px; padding: 14px; background: var(--surface); border: 2px solid var(--bc, var(--edge)); border-radius: 30px; box-shadow: 8px 10px 0 var(--sh, var(--shade)); }
 .sv.i1 { --bc: var(--cedar-200); --sh: #1F4D3A33; } .sv.i2 { --bc: var(--clay-200); --sh: #B5653A33; } .sv.i3 { --bc: var(--charcoal-200); --sh: #3A353033; }
