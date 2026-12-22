@@ -32,7 +32,7 @@
   /* أدوار الألوان (النمط الفاتح). الأقسام تستعمل هذه الأدوار لا الألوان مباشرة، فيتبدّل النمط كله بتبديل الأدوار في الأسفل.
      bg الصفحة · bg-2 رمل (الخدمات والقيم) · bg-3 طين فاتح (كيف نعمل) · surface بطاقات · ink النص · ink-2 النص الثانوي ·
      acc نص التأكيد والروابط · deco زخرفة (عناوين كبيرة فقط) · btn الزر الرئيس */
-  --bg: var(--cream); --bg-2: var(--sand-200); --bg-3: var(--clay-100); --surface: var(--cream-50);
+  --bg: var(--cream); --bg-2: var(--sand-200); --bg-3: var(--clay-100); --bg-4: var(--cream-200); --surface: var(--cream-50);
   --ink: var(--charcoal); --ink-2: var(--muted); --rule: var(--line);
   --acc: var(--clay-700); --acc-h: var(--clay-900); --deco: var(--clay);
   --btn: var(--cedar); --btn-ink: var(--cream); --btn-h: var(--cedar-700);
@@ -45,7 +45,7 @@
   :root {
     color-scheme: light dark;
     --bg: light-dark(var(--cream), var(--charcoal-900)); --bg-2: light-dark(var(--sand-200), var(--charcoal-700));
-    --bg-3: light-dark(var(--clay-100), var(--clay-900)); --surface: light-dark(var(--cream-50), var(--charcoal));
+    --bg-3: light-dark(var(--clay-100), var(--clay-900)); --bg-4: light-dark(var(--cream-200), var(--charcoal-700)); --surface: light-dark(var(--cream-50), var(--charcoal));
     --ink: light-dark(var(--charcoal), var(--cream)); --ink-2: light-dark(var(--muted), var(--charcoal-200));
     --rule: light-dark(#3A35301f, #F7F1E626);
     --acc: light-dark(var(--clay-700), var(--sand)); --acc-h: light-dark(var(--clay-900), var(--sand-300)); --deco: light-dark(var(--clay), var(--clay-300));
@@ -234,7 +234,7 @@ html:not(.js) .tod-row { display: none; }
 
 /* ───── sections ───── */
 .sec { padding: clamp(56px, 8vw, 104px) 0; position: relative; }
-.sec.alt { background: var(--bg-3); }
+.sec.alt { background: var(--bg-4); }
 .k { display: inline-block; justify-self: start; color: var(--ink); font: 700 15px var(--fh); margin-bottom: 12px; padding: 0 10px 2px; transform: rotate(-1.3deg); background: linear-gradient(transparent 56%, var(--mark) 56%); }
 .sh { display: grid; gap: 14px; margin-bottom: 38px; }
 .sh h2 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 700; }
