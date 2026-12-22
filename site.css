@@ -272,10 +272,10 @@ html:not(.js) .tod-row { display: none; }
 .story h2 { font-size: clamp(28px, 4vw, 42px); }
 .two-col { display: grid; gap: 30px; align-items: center; }
 @media (min-width: 900px) { .two-col { grid-template-columns: 1.1fr .9fr; } }
-.mark-card { background: var(--charcoal); border-radius: 28px; padding: 22px 22px 30px; display: grid; place-items: center; gap: 14px; text-align: center; color: var(--cream); border-top: 5px solid var(--red); }
-.mark-card .ab-art { width: 100%; height: auto; border-radius: 18px; background: var(--charcoal-700); }
+.mark-card { background: var(--cream); border-radius: 28px; padding: 22px 22px 30px; display: grid; place-items: center; gap: 14px; text-align: center; color: var(--charcoal); border-top: 5px solid var(--sand); box-shadow: 0 14px 0 -6px #10261D66; }
+.mark-card .ab-art { width: 100%; height: auto; border-radius: 18px; background: var(--cedar-900); }
 .mark-card img { width: min(100%, 220px); height: auto; }
-.mark-card p { color: var(--cream); font-size: 15.5px; }
+.mark-card p { color: var(--muted); font-size: 15.5px; }
 
 /* ───── قيم وفريق ───── */
 .vals { display: grid; gap: 14px; margin-top: 14px; }
